@@ -12,9 +12,10 @@
     "build": "node scripts/validate-directory.mjs && astro build",
     "preview": "astro preview",
     "preview:cf": "npm run build && wrangler dev",
-    "deploy": "node scripts/check-site-url.mjs && npm run check && npm run build && wrangler deploy",
+    "deploy": "node scripts/check-site-url.mjs && npm run check && npm run build && npm run check:release && wrangler deploy",
     "deploy:dry-run": "npm run build && wrangler deploy --dry-run",
     "validate:directory": "node scripts/validate-directory.mjs",
+    "check:release": "node scripts/check-directory-release.mjs",
     "test": "node --test tests/*.test.mjs",
     "generate:social": "node scripts/generate-social.mjs",
     "scan:links": "node scripts/scan-links.mjs"
