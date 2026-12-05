@@ -25,6 +25,7 @@ export type Locale = keyof typeof locales;
 export const staticPages = [
   'home', 'manifesto', 'websites', 'connections', 'join', 'how-it-works', 'subscribe',
   'web-2-0', 'rss', 'xfn', 'llms', 'github-pages', 'cloudflare-pages', 'register-domain', 'design-system',
+  'about', 'contact', 'privacy',
 ] as const;
 export type Page = typeof staticPages[number] | `websites/${string}`;
 export type Messages = Record<keyof typeof zh, string>;

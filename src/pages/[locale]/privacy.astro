@@ -1,0 +1,7 @@
+---
+import ProjectPage from '../../views/ProjectPage.astro';
+import { localePaths } from '../../i18n';
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+---
+<ProjectPage locale={locale} page="privacy" />

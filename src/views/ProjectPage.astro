@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { messages, type Locale } from '../i18n';
+
+interface Props { locale: Locale; page: 'about' | 'contact' | 'privacy' }
+const { locale, page } = Astro.props;
+const documents = import.meta.glob<{
+  frontmatter: { title: string; description?: string };
+  compiledContent: () => Promise<string>;
+}>('../content/project/*.md');
+const path = `../content/project/${page}.${locale}.md`;
+const load = documents[path];
+if (!load) throw new Error(`Missing project page: ${path}`);
+const document = await load();
+const { title, description = messages(locale).projectDescription } = document.frontmatter;
+const content = await document.compiledContent();
+---
+<SiteLayout locale={locale} page={page} title={`${title} · Web 2.0 Next`} description={description}>
+  <article class="contribution-page learn-page section">
+    <header>
+      <h1>{title}</h1>
+      <p class="contribution-lead">{description}</p>
+    </header>
+    <div class="learn-body" set:html={content} />
+  </article>
+</SiteLayout>

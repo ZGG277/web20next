@@ -16,6 +16,9 @@ The canonical website is https://web20next.com. Site-relative links below resolv
 
 ## Project and content
 
+- [About Web 2.0 Next](/about): The project, its initiator, and the directory.
+- [Contact](/contact): Public GitHub channels for feedback, corrections, and removal requests.
+- [Privacy](/privacy): Site analytics, public submissions, and removal from the directory.
 - [Design system](/design-system): Colors, typography, spacing, components, and interaction examples.
 
 - [Manifesto page](/manifesto): Read the full manifesto, download its share card, and copy the page link.
