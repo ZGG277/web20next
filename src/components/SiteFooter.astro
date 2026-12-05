@@ -43,9 +43,12 @@ const t = messages(locale);
     <div class="footer-group">
       <h2>{t.footerProject}</h2>
       <ul>
+        <li><a href={localizedPath(locale, 'about')}>{t.projectAbout}</a></li>
         <li><a href={localizedPath(locale, 'how-it-works')}>{t.howItWorks}</a></li>
         <li><a href={localizedPath(locale, 'join')}>{t.shareSite}</a></li>
         <li><a href={localizedPath(locale, 'design-system')}>{t.designSystem}</a></li>
+        <li><a href={localizedPath(locale, 'contact')}>{t.projectContact}</a></li>
+        <li><a href={localizedPath(locale, 'privacy')}>{t.projectPrivacy}</a></li>
       </ul>
     </div>
   </nav>

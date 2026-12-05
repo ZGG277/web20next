@@ -5,6 +5,7 @@ if (root) {
   const nodes = [...root.querySelectorAll<SVGGElement>('[data-graph-node]')];
   const edges = [...root.querySelectorAll<SVGPathElement>('[data-source]')];
   const profiles = [...root.querySelectorAll<HTMLElement>('[data-graph-profile]')];
+  const allLinks = root.querySelector<HTMLButtonElement>('[data-graph-all-links]');
   const width = Number(svg.dataset.width), height = Number(svg.dataset.height);
   let selected = '', zoom = 1, cx = width / 2, cy = height / 2;
   const render = () => {
@@ -17,20 +18,28 @@ if (root) {
     if (!wholeMap) zoom = Math.max(.8, zoom);
     cx = width / 2; cy = height / 2; render();
   };
+  const setMode = (mode: 'overview' | 'focused' | 'all') => {
+    root.dataset.graphMode = mode;
+    if (allLinks) {
+      allLinks.hidden = mode === 'focused';
+      allLinks.setAttribute('aria-pressed', String(mode === 'all'));
+    }
+  };
+  allLinks?.addEventListener('click', () => setMode(root.dataset.graphMode === 'all' ? 'overview' : 'all'));
   const choose = (id: string, moveFocus = false) => {
     const node = nodes.find(node => node.dataset.graphNode === id);
     selected = node ? id : '';
     const neighbours = new Set([selected]);
     edges.forEach(edge => {
-      const active = !selected || edge.dataset.source === selected || edge.dataset.target === selected;
-      edge.classList.toggle('is-muted', !active);
-      edge.classList.toggle('is-active', !!selected && active);
-      if (active && selected) { neighbours.add(edge.dataset.source!); neighbours.add(edge.dataset.target!); }
+      const active = !!selected && (edge.dataset.source === selected || edge.dataset.target === selected);
+      edge.classList.toggle('is-active', active);
+      if (active) { neighbours.add(edge.dataset.source!); neighbours.add(edge.dataset.target!); }
     });
     nodes.forEach(item => {
       item.classList.toggle('is-muted', !!selected && !neighbours.has(item.dataset.graphNode!));
       item.querySelector('[data-node-id]')!.setAttribute('aria-pressed', String(item === node));
     });
+    setMode(selected ? 'focused' : 'overview');
     picker.setValue(selected);
     profiles.forEach(profile => { profile.hidden = profile.dataset.graphProfile !== selected; });
     root.querySelector<HTMLElement>('[data-graph-intro]')!.hidden = !!selected;

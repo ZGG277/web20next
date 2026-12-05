@@ -27,6 +27,7 @@ export function homeMarkdownResponse(locale: Locale): Response {
     `## ${t.joinTitle}`,
     t.joinIntro,
     [link(t.shareSite, 'join'), link(t.howItWorks, 'how-it-works'), `[llms.txt](${publicUrl(locales[locale].resources.llms)})`].join(' · '),
+    [link(t.projectAbout, 'about'), link(t.projectContact, 'contact'), link(t.projectPrivacy, 'privacy')].join(' · '),
   ].join('\n\n');
 
   return new Response(`${content}\n`, {

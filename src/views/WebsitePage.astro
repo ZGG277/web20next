@@ -34,6 +34,12 @@ const t = messages(locale);
     <footer class="profile-footer">
       {website.linkDiscovery && <a href={website.linkDiscovery.pageUrl} rel="ugc">{t.profileFriendPage}</a>}
       <p class="connection-note">{t.connectionsFreshness}</p>
+      <section class="profile-record" aria-labelledby="profile-record-title">
+        <h2 id="profile-record-title">{t.profileRecordTitle}</h2>
+        <p>{t.profileRecordSource}</p>
+        <p>{t.profileRecordChanges}</p>
+        <a href={`${localizedPath(locale, 'contact')}#directory`}>{t.profileRecordHelp}</a>
+      </section>
     </footer>
   </article>
 </SiteLayout>

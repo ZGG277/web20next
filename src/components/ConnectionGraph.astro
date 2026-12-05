@@ -14,15 +14,16 @@ const t = messages(locale);
 const graph = layoutConnections(siteRecords, connections);
 const byId = new Map(siteRecords.map(({ id, website }) => [id, website]));
 ---
-<div class="connection-explorer" data-connection-graph>
+<div class="connection-explorer" data-connection-graph data-graph-mode="overview">
   <div class="graph-toolbar" hidden data-graph-controls>
     <WebsitePicker locale={locale} />
     <button type="button" class="graph-wander" data-graph-random>{t.graphWander}</button>
+    {graph.edges.some(edge => !edge.mutual) && <button type="button" class="graph-link-toggle" data-graph-all-links aria-pressed="false" aria-controls="website-graph">{t.graphAllLinks}</button>}
   </div>
   <div class="graph-layout">
     <figure class="graph-figure">
       <div class="graph-stage">
-        <svg class="connection-graph" viewBox={`0 0 ${graph.width} ${graph.height}`} data-width={graph.width} data-height={graph.height} role="group" aria-label={t.graphTitle} aria-describedby="graph-help">
+        <svg id="website-graph" class="connection-graph" viewBox={`0 0 ${graph.width} ${graph.height}`} data-width={graph.width} data-height={graph.height} role="group" aria-label={t.graphTitle} aria-describedby="graph-help">
           <defs><clipPath id="graph-avatar-clip"><circle r="22" /></clipPath><marker id="graph-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7" /></marker></defs>
           <g class="graph-edges" aria-hidden="true">{graph.edges.map(edge => <path d={edge.path} class:list={['graph-edge', { 'graph-edge--mutual': edge.mutual, 'graph-edge--stale': edge.stale }]} data-source={edge.source} data-target={edge.target} marker-end="url(#graph-arrow)" marker-start={edge.mutual ? 'url(#graph-arrow)' : undefined} />)}</g>
           {graph.nodes.map((node, index) => <GraphNode {...node} website={byId.get(node.id)!} index={index} />)}
@@ -35,6 +36,7 @@ const byId = new Map(siteRecords.map(({ id, website }) => [id, website]));
         </div>
       </div>
       <figcaption id="graph-help">
+        <span class="graph-overview-note">{t.graphOverviewNote}</span>
         <span class="graph-legend"><span><i class="graph-legend-mutual" aria-hidden="true">⇄</i>{t.connectionsMutual}</span><span><i aria-hidden="true">→</i>{t.graphOneWay}</span>{graph.edges.some(edge => edge.stale) && <span><i aria-hidden="true">┄</i>{t.connectionsStale}</span>}</span>
         <span>{t.graphHelp}</span>
       </figcaption>

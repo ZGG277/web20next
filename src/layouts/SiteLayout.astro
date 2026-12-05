@@ -15,15 +15,33 @@ const socialImage = publicUrl(socialImageUrl(locale, page === 'manifesto' ? 'man
 const imageAlt = page === 'manifesto' ? t.ogManifestoAlt : t.ogSiteAlt;
 const siteName = 'Web 2.0 Next';
 const homeUrl = publicUrl(localizedPath(defaultLocale));
-const websiteJson = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${homeUrl}#website`,
-  url: homeUrl,
-  name: siteName,
-  description,
-  inLanguage: localeCodes,
-}).replaceAll('<', '\\u003c');
+const organizationId = `${homeUrl}#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${homeUrl}#website`,
+    url: homeUrl,
+    name: siteName,
+    description,
+    inLanguage: localeCodes,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    url: homeUrl,
+    name: siteName,
+    description: t.projectDescription,
+    sameAs: ['https://github.com/web20next'],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'project feedback and directory requests',
+      url: publicUrl('/contact'),
+    },
+  },
+];
 ---
 <!doctype html>
 <html lang={locale}>
@@ -60,7 +78,7 @@ const websiteJson = JSON.stringify({
     {!noindex && <link rel="alternate" hreflang="x-default" href={publicUrl(localizedPath(defaultLocale, page))} />}
     {!noindex && page === 'home' && <>
       <link rel="alternate" type="text/markdown" href={publicUrl(homeMarkdownPath(locale))} />
-      <script type="application/ld+json" set:html={websiteJson} />
+      {structuredData.map((entity) => <script type="application/ld+json" set:html={JSON.stringify(entity).replaceAll('<', '\\u003c')} />)}
     </>}
     <title>{title}</title>
   </head>

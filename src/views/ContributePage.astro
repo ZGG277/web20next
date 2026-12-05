@@ -17,6 +17,14 @@ const prompt = t.agentPrompt.replace('{site}', publicSite);
     </header>
     <AgentHandoff locale={locale} id="agent-guide" prompt={prompt} />
     <div class="agent-handoff-notes">
+      <section class="agent-preparation" aria-labelledby="join-preparation-title">
+        <h2 id="join-preparation-title">{t.joinPreparationTitle}</h2>
+        <ul>
+          <li>{t.joinPreparationBasics}</li>
+          <li>{t.joinPreparationAbout}</li>
+          <li>{t.joinPreparationExtras}</li>
+        </ul>
+      </section>
       <p class="agent-ownership">{t.agentOutro}</p>
       <div class="agent-handoff-links"><a href={localizedPath(locale, 'manifesto')}>{t.startManifesto}</a><a href={localizedPath(locale, 'websites')}>{t.explore}</a></div>
     </div>
