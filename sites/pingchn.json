@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "name": "i am Ping",
+  "url": "https://pingchn.com/",
+  "description": "闪念贝壳创始人，设计师。用设计理解世界，也用设计创造新事物。",
+  "author": "Ping",
+  "works": [
+    { "title": "ideaShell 闪念贝壳", "url": "https://ideashell.com" },
+    { "title": "ideaRing", "url": "https://ring.ideashell.com" },
+    { "title": "ideaCard", "url": "https://card.ideashell.com" }
+  ]
+}
