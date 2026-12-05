@@ -61,7 +61,7 @@ The site uses **Astro static generation, TypeScript, and native CSS**, with Clou
 - `docs/manifesto.<locale>.md`: the source for manifesto pages, the homepage manifesto, and share-card principles.
 - `sites/`: owner-approved directory entries; examples are stored separately in `examples/`.
 - `public/social/`: generated share images. Preview pages with `npm run dev` or build and run `npm run preview`; `dist/` contains deployment output and is ignored by Git.
-- `wrangler.jsonc`: serves `dist/`, removes trailing slashes from page routes, and uses `404.html` for unknown paths.
+- `wrangler.jsonc`: serves `dist/` and removes trailing slashes from page routes. The Worker serves Markdown for the homepages and missing pages when requested through `Accept`. Unknown paths return HTTP 404. Use `npm run preview:cf` to check content negotiation locally.
 
 The production origin is `https://web20next.com`. The [deployment workflow](.github/workflows/deploy.yml) publishes the `web20next` Worker on pushes to `main`, including merged pull requests. It also supports **Actions → Deploy website → Run workflow**, with `main` selected. Only `main` in `web20next/web20next` can deploy; PRs and forks do not publish to production.
 

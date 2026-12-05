@@ -71,12 +71,12 @@ npm run dev
 - 样式位于 `src/styles/global.css`；首页宣言默认完整展开，参与说明位于 `/join`。
 - 宣言按语言读取 `docs/manifesto.<locale>.md`，页面与 Markdown 资源保持单一内容来源。
 - `public/` 保存静态资源；`dist/` 是构建产物，不纳入版本控制。使用 `npm run dev` 或构建后的 `npm run preview` 预览页面。
-- Cloudflare 配置位于 `wrangler.jsonc`，部署名称为 `web20next`，静态资源目录为 `dist/`，未知路径返回 `404.html`。
+- Cloudflare 配置位于 `wrangler.jsonc`，部署名称为 `web20next`，静态资源目录为 `dist/`。Worker 根据 `Accept` 请求头为首页和不存在的页面提供 Markdown，未知路径返回 HTTP 404。本地可通过 `npm run preview:cf` 验证内容协商。
 - [部署工作流](.github/workflows/deploy.yml) 在推送到 `main`（包括合并 PR）时自动发布 `web20next` Worker；也可在 **Actions → Deploy website → Run workflow** 中选择 `main` 手动触发。仅 `web20next/web20next` 仓库的 `main` 分支允许部署，PR 和 Fork 不发布到生产环境。
 - 在 GitHub 仓库 **Settings → Secrets and variables → Actions → New repository secret** 中配置 `CLOUDFLARE_API_TOKEN`（有权向目标账号部署 Workers 的 API Token）和 `CLOUDFLARE_ACCOUNT_ID`（目标 Cloudflare 账号 ID）。使用 Cloudflare 的 **Edit Cloudflare Workers** 模板，将权限限定到目标账号及必要的 Zone；操作见 [Cloudflare 认证指南](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)。凭据只存入 GitHub Secrets。
 - 每次部署先按锁文件安装依赖、校验正式地址、运行测试及类型检查，再构建并发布 `dist/`。构建包含名录校验；Cloudflare Action 使用锁文件固定的 Wrangler。凭据仅传入最初的配置检查与部署步骤；缺少 Secret 时立即停止部署。部署任务串行执行；独立校验工作流继续检查 PR 和推送。
 - `wrangler.jsonc` 在部署时将 `web20next.com` 作为自定义域名绑定到 `web20next` Worker，并关闭 `workers.dev` 地址。Cloudflare 账号中须有已激活的 `web20next.com` Zone，部署 Token 须具有对应账号与 Zone 的 Workers Scripts Edit、Workers Routes Edit 和 Zone Read 权限。自动部署统一使用 GitHub Actions；如同一 Worker 已启用 Cloudflare Workers Builds 自动触发，应关闭该触发以避免重复部署。
-- 当前采用纯静态资源部署，无需 Cloudflare SSR adapter。后续如需服务端投稿或动态路由，再引入对应服务。
+- Astro 在构建时生成页面和首页的 Markdown 版本，Cloudflare Worker 提供内容协商，无需 Astro SSR 适配器。
 
 ## 国际化
 

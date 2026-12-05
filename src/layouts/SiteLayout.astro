@@ -3,7 +3,7 @@ import { socialImageUrl } from '../data/social-images';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { publicUrl } from '../lib/site-url';
-import { defaultLocale, locales, localeCodes, localizedPath, feedPath, messages, type Locale, type Page } from '../i18n';
+import { defaultLocale, locales, localeCodes, localizedPath, feedPath, homeMarkdownPath, messages, type Locale, type Page } from '../i18n';
 import '../styles/global.css';
 interface Props { locale?: Locale; page?: Page; title?: string; description?: string; noindex?: boolean }
 const { locale = defaultLocale, page = 'home', noindex = false } = Astro.props;
@@ -58,7 +58,10 @@ const websiteJson = JSON.stringify({
     <link rel="alternate" type="application/rss+xml" title={t.rssTitle} href={feedPath(defaultLocale)} />
     {!noindex && localeCodes.map((code) => <link rel="alternate" hreflang={code} href={publicUrl(localizedPath(code, page))} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={publicUrl(localizedPath(defaultLocale, page))} />}
-    {!noindex && page === 'home' && <script type="application/ld+json" set:html={websiteJson} />}
+    {!noindex && page === 'home' && <>
+      <link rel="alternate" type="text/markdown" href={publicUrl(homeMarkdownPath(locale))} />
+      <script type="application/ld+json" set:html={websiteJson} />
+    </>}
     <title>{title}</title>
   </head>
   <body>

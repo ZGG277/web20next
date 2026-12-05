@@ -41,6 +41,10 @@ export function feedPath(locale: Locale): string {
   return `${locales[locale].path ? `/${locales[locale].path}` : ''}/rss.xml`;
 }
 
+export function homeMarkdownPath(locale: Locale): string {
+  return `${locales[locale].path ? `/${locales[locale].path}` : ''}/index.md`;
+}
+
 export function websitePath(locale: Locale, id: string): string {
   return localizedPath(locale, `websites/${id}`);
 }
