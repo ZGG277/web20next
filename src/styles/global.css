@@ -195,6 +195,9 @@
 .profile-empty { color: var(--muted); font-size: var(--text-small); }
 .profile-footer { border-top: 1px solid var(--line); margin-top: var(--space-6); padding-top: var(--space-4); font-size: var(--text-small); }
 .profile-footer p { margin-bottom: 0; }
+.profile-record { margin-top: var(--space-6); }
+.profile-record h2 { font-size: var(--text-body); margin: 0; }
+.profile-record p { margin-block: var(--space-2); }
 @media (max-width: 40em) {
   .profile-header { flex-direction: column; gap: var(--space-4); }
   .profile-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
@@ -1132,6 +1135,9 @@ html.social-card-document body { line-height:normal; width:100vw; height:100vh; 
 .agent-handoff { max-width: none; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--space-6) var(--space-12); padding: var(--space-12) 0 var(--space-16); }
 .agent-handoff-intro { align-self: end; }
 .agent-handoff-notes { grid-column: 1; align-self: start; }
+.agent-preparation h2 { font-size: 1.125rem; margin: 0; }
+.agent-preparation ul { margin: var(--space-3) 0 var(--space-6); padding-inline-start: var(--space-6); }
+.agent-preparation li + li { margin-top: var(--space-2); }
 .agent-handoff h1 { font-size: clamp(2.25rem, 1rem + 2.27vw, 3.25rem); line-height: 1.25; margin: 0 0 var(--space-6); }
 .agent-handoff .contribution-lead { margin: 0; font-size: 1.125rem; line-height: 1.8; max-width: 28em; }
 .agent-handoff-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-8); font-size: var(--text-small); }
