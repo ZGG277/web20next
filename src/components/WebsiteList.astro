@@ -1,15 +1,17 @@
 ---
-import { messages, type Locale } from '../i18n';
+import { messages, websitePath, type Locale } from '../i18n';
 import type { Website } from '../lib/directory';
+import { siteRecords } from '../data/sites';
 interface Props { locale: Locale; sites: Website[]; headingLevel?: 'h2' | 'h3' }
 const { locale, sites, headingLevel: Heading = 'h3' } = Astro.props;
 const t = messages(locale);
+const ids = new Map(siteRecords.map(({ id, website }) => [website.url, id]));
 ---
   {/* Listing cards show only the linked name and description. */}
   {sites.length > 0 ? (
     <ul class="directory-list" role="list">{sites.map((site) => (
       <li class="directory-entry">
-        <Heading class="directory-entry-title"><a href={site.url} rel="ugc">{site.name}</a></Heading>
+        <Heading class="directory-entry-title"><a href={ids.has(site.url) ? websitePath(locale, ids.get(site.url)!) : site.url} rel={ids.has(site.url) ? undefined : 'ugc'}>{site.name}</a></Heading>
         <p>{site.description}</p>
       </li>
     ))}</ul>

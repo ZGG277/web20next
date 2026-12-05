@@ -10,6 +10,7 @@ const t = messages(locale);
 <section id="directory" class="section" aria-labelledby="directory-title">
   <div class="section-head"><div><h2 id="directory-title">{t.directoryTitle}</h2><p>{t.directoryIntro}</p></div><a href={localizedPath(locale, 'join')}>{t.shareSite}</a></div>
   <WebsiteList locale={locale} sites={homepageSites} />
+  <p><a href={localizedPath(locale, 'connections')}>{t.connectionsExplore}</a></p>
   <div class="directory-footer">
     <p class="directory-subscribe"><a class="rss-link" href={localizedPath(locale, 'subscribe')}><RssIcon />{t.rssLabel}</a></p>
     <a class="directory-more" href={localizedPath(locale, 'websites')}>{t.moreWebsites}</a>

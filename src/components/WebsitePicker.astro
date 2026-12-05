@@ -1,0 +1,25 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import GraphControlIcon from './GraphControlIcon.astro';
+import { siteRecords } from '../data/sites';
+import { messages, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages(locale);
+---
+<span id="graph-website-label" class="graph-picker-label">{t.graphChoose}</span>
+<div class="graph-select" data-website-picker>
+  <button id="graph-website" class="graph-picker-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-controls="graph-website-options" aria-expanded="false" aria-labelledby="graph-website-label graph-website-value">
+    <span id="graph-website-value">{t.graphAll}</span><GraphControlIcon name="chevron" />
+  </button>
+  <ul id="graph-website-options" class="graph-picker-options" role="listbox" aria-labelledby="graph-website-label" hidden>
+    <li id="graph-option-all" role="option" aria-selected="true" data-value="" data-label={t.graphAll}>
+      <span class="graph-option-icon graph-option-icon--all"><GraphControlIcon name="websites" /></span>
+      <span class="graph-option-label">{t.graphAll}</span><GraphControlIcon name="check" />
+    </li>
+    {siteRecords.map(({ id, website }) => <li id={`graph-option-${id}`} role="option" aria-selected="false" data-value={id} data-label={website.name}>
+      <span class="graph-option-icon"><SiteIcon id={id} website={website} /></span>
+      <span class="graph-option-label">{website.name}</span><GraphControlIcon name="check" />
+    </li>)}
+  </ul>
+</div>

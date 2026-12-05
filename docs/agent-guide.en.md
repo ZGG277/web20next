@@ -44,8 +44,18 @@ Use `.github/pull_request_template.md` for the body. Fill in the change, owner r
 
 For GitHub CLI, use `gh pr create` with `--repo web20next/web20next`, `--base` set to the default branch you just verified, `--head` set to the actual `fork-owner:working-branch`, `--title`, and `--body-file`. Commit and push the working branch before opening the PR. Run `gh` outside the sandbox. If authentication is missing, use normal sign-in; do not read or print stored credentials.
 
-The same repository, branch, and content requirements apply to GitHub APIs and connectors. Return the real PR link after successful creation. Do not invent links, claim a failed submission succeeded, or merge your own submission. The directory changes only after maintainer review, merge, and a successful website deployment.
+The same repository, branch, and content requirements apply to GitHub APIs and connectors. Return the real PR link after successful creation. Do not invent links, claim a failed submission succeeded, or merge your own submission. Merging saves the JSON; public listing requires a verified incoming link and a successful deployment.
 
 ## Corrections and removal
 
 Use the same authorization, validation, and review process. Removal deletes the corresponding entry file. If an owner cannot submit a PR, an agent may open an Issue only when explicitly authorized by the user. Do not send unsolicited messages. Removing the current record does not erase Git history, so avoid sensitive content from the start.
+
+## Friend-link discovery
+
+When configuring friend-link scanning, follow [discovery rules](link-discovery.en.md). Verify both `linkDiscovery.pageUrl` and `linkDiscovery.selector` with the scanner before submitting. Leave unknown regions unconfigured; never infer personal relationships from page content. Discovered external websites are not authorized directory submissions.
+
+## Network admission
+
+One verified link from another submitted website qualifies a reviewed entry for public listing. A pending website can cast a vote, and no return link is required. Self-links, unverified links and evidence older than seven days do not count. Websites with no valid incoming link are absent from public pages and exports, but their JSON stays in `sites/` until they qualify or the owner requests removal.
+
+Check all `sites/*.json` files for duplicates, including pending entries omitted from `/directory.json`. Scanning covers all configured submissions. Leave unknown discovery rules unconfigured and never fabricate scan evidence.

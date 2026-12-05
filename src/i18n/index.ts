@@ -22,7 +22,7 @@ export const locales = {
 } as const;
 
 export type Locale = keyof typeof locales;
-export type Page = 'home' | 'join' | 'subscribe' | 'manifesto' | 'design-system' | 'websites' | 'how-it-works' | 'xfn' | 'rss' | 'web-2-0' | 'llms' | 'github-pages' | 'cloudflare-pages' | 'register-domain';
+export type Page = 'home' | 'join' | 'subscribe' | 'manifesto' | 'design-system' | 'websites' | `websites/${string}` | 'connections' | 'how-it-works' | 'xfn' | 'rss' | 'web-2-0' | 'llms' | 'github-pages' | 'cloudflare-pages' | 'register-domain';
 export type Messages = Record<keyof typeof zh, string>;
 export const localeCodes = Object.keys(locales) as Locale[];
 
@@ -35,6 +35,10 @@ export function localizedPath(locale: Locale, page: Page = 'home'): string {
 
 export function feedPath(locale: Locale): string {
   return `${locales[locale].path ? `/${locales[locale].path}` : ''}/rss.xml`;
+}
+
+export function websitePath(locale: Locale, id: string): string {
+  return localizedPath(locale, `websites/${id}`);
 }
 
 export function localePaths() {

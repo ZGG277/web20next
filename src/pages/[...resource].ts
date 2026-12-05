@@ -4,7 +4,7 @@ const documents = import.meta.glob<string>([
   '../../LICENSE', '../../LICENSE-CONTENT', '../../docs/*.md', '../../CONTRIBUTING*.md', '../../.github/**/*.md', '../../examples/*.json', '../../schemas/*.json',
 ], { query: '?raw', import: 'default', eager: true, exhaustive: true });
 export function getStaticPaths() {
-  const paths = new Set<string>(['/schemas/site.schema.json', '/docs/i18n.md', '/docs/licensing.en.md', '/docs/licensing.md', '/LICENSE', '/LICENSE-CONTENT']);
+  const paths = new Set<string>(['/schemas/site.schema.json', '/docs/i18n.md', '/docs/licensing.en.md', '/docs/licensing.md', '/docs/link-discovery.en.md', '/docs/link-discovery.md', '/LICENSE', '/LICENSE-CONTENT']);
   for (const code of localeCodes) {
     for (const [name, path] of Object.entries(locales[code].resources)) {
       if (name !== 'llms') paths.add(path);

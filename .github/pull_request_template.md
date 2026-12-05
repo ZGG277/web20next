@@ -25,6 +25,13 @@ The directory accepts personal websites only, not business websites. A personal 
 
 <!-- Do not paste private chats, contact details, credentials, or private evidence. Maintainers will follow up if further verification is needed. -->
 
+## Network links (additions and updates)
+
+JSON can be merged while awaiting verification. Public listing requires one verified incoming link from another submitted website.
+
+- Incoming link source page and website (or pending):
+- Discovery page and CSS selector, if verified:
+
 ## Checks
 
 <!-- Check only items you actually completed. Explain anything not applicable. -->

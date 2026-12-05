@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "杨攀同学",
   "url": "https://yangpan.com",
-  "description": "杨攀同学的个人网站。"
+  "description": "杨攀同学的个人网站。",
+  "linkDiscovery": {
+    "pageUrl": "https://yangpan.com/friends",
+    "selector": "main .source-list a.source-link[href]"
+  }
 }

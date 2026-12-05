@@ -1,0 +1,803 @@
+{
+  "version": 1,
+  "scannedAt": "2026-12-05T03:46:55.583Z",
+  "sites": {
+    "aaaaaaaj": {
+      "siteUrl": "https://aaaaaaaj.com",
+      "config": {
+        "pageUrl": "https://aaaaaaaj.com",
+        "selector": "#nbp a.nbr[href]"
+      },
+      "checkedAt": "2026-12-05T03:45:49.643Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:45:49.643Z",
+      "finalPageUrl": "https://aaaaaaaj.com/",
+      "links": [
+        {
+          "url": "https://ailianjinshu.com/",
+          "text": "AI 炼金术",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://atou.cc/",
+          "text": "ATou",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://gaoyang.dev/",
+          "text": "高阳",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://guaguaspace.cn/",
+          "text": "瓜瓜空间",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://guizang.ai/",
+          "text": "歸藏",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://kojiyang.me/",
+          "text": "Koji",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://maplen.top/",
+          "text": "Maplen",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://orangesai.com/",
+          "text": "Orange.AI",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://qiaomu.ai/",
+          "text": "向阳乔木",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://web20next.com/zh",
+          "text": "Web 2.0 Next",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.laoyao.cn/",
+          "text": "姚金刚",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xiaohu.ai/",
+          "text": "小互",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xuwenhao.com/",
+          "text": "徐文浩",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://yangpan.com/",
+          "text": "杨攀",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        },
+        {
+          "url": "https://zhouxingai.com/",
+          "text": "昼星",
+          "firstSeenAt": "2026-11-17T03:04:54.803Z",
+          "lastSeenAt": "2026-12-05T03:45:49.643Z",
+          "misses": 0
+        }
+      ]
+    },
+    "ailianjinshu": {
+      "siteUrl": "https://ailianjinshu.com",
+      "config": {
+        "pageUrl": "https://ailianjinshu.com",
+        "selector": ".friend-links a[href]"
+      },
+      "checkedAt": "2026-12-05T03:45:53.570Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:45:53.570Z",
+      "finalPageUrl": "https://ailianjinshu.com/",
+      "links": [
+        {
+          "url": "https://gaoyang.dev/",
+          "text": "高阳Sunny",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://nexttoken.tv/",
+          "text": "Next Token｜词元之外",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://orangesai.com/",
+          "text": "Orange.AI",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.guizang.ai/",
+          "text": "歸藏的AI资讯",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.laoyao.cn/",
+          "text": "姚金刚的思考空间",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.qiaomu.ai/",
+          "text": "向阳乔木·AI实践笔记",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.waytoagi.com/",
+          "text": "WaytoAGI·通往 AGI 之路",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xiaohu.ai/",
+          "text": "小互·AI解读站",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xuwenhao.com/",
+          "text": "蒸汽与魔法·徐文浩",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        },
+        {
+          "url": "https://yangpan.com/",
+          "text": "杨攀同学",
+          "firstSeenAt": "2026-11-17T03:04:58.050Z",
+          "lastSeenAt": "2026-12-05T03:45:53.570Z",
+          "misses": 0
+        }
+      ]
+    },
+    "benx": {
+      "siteUrl": "https://benx.ai/",
+      "config": {
+        "pageUrl": "https://benx.ai/",
+        "selector": "footer .space-y-6:has(> h4) > .space-y-2 a[href][target=\"_blank\"]"
+      },
+      "checkedAt": "2026-12-05T03:45:58.990Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:45:58.990Z",
+      "finalPageUrl": "https://benx.ai/",
+      "links": [
+        {
+          "url": "https://chat.deepseek.com/",
+          "text": "DeepSeek常用工具",
+          "firstSeenAt": "2026-11-17T03:12:09.745Z",
+          "lastSeenAt": "2026-12-05T03:45:58.990Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.waytoagi.com/",
+          "text": "WaytoAGI社区主页",
+          "firstSeenAt": "2026-11-17T03:12:09.745Z",
+          "lastSeenAt": "2026-12-05T03:45:58.990Z",
+          "misses": 0
+        }
+      ]
+    },
+    "gaoyang": {
+      "siteUrl": "https://gaoyang.dev",
+      "config": {
+        "pageUrl": "https://gaoyang.dev/friends",
+        "selector": "main #about > ul a[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:06.332Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:46:06.332Z",
+      "finalPageUrl": "https://gaoyang.dev/friends/",
+      "links": [
+        {
+          "url": "http://yangpan.com/",
+          "text": "杨攀 http://yangpan.com/",
+          "firstSeenAt": "2026-11-17T03:05:03.727Z",
+          "lastSeenAt": "2026-12-05T03:46:06.332Z",
+          "misses": 0
+        },
+        {
+          "url": "https://joyqi.com/",
+          "text": "祁宁 https://joyqi.com/",
+          "firstSeenAt": "2026-11-17T03:05:03.727Z",
+          "lastSeenAt": "2026-12-05T03:46:06.332Z",
+          "misses": 0
+        },
+        {
+          "url": "https://luweiqing.com/",
+          "text": "Sluke https://luweiqing.com/",
+          "firstSeenAt": "2026-11-17T03:05:03.727Z",
+          "lastSeenAt": "2026-12-05T03:46:06.332Z",
+          "misses": 0
+        },
+        {
+          "url": "https://orangesai.com/",
+          "text": "橘子 https://orangesai.com/",
+          "firstSeenAt": "2026-11-17T03:05:03.727Z",
+          "lastSeenAt": "2026-12-05T03:46:06.332Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.qiaomu.ai/",
+          "text": "向阳乔木 https://www.qiaomu.ai/",
+          "firstSeenAt": "2026-11-17T03:05:03.727Z",
+          "lastSeenAt": "2026-12-05T03:46:06.332Z",
+          "misses": 0
+        },
+        {
+          "url": "https://yangxuan.ai/",
+          "text": "杨轩 https://yangxuan.ai/",
+          "firstSeenAt": "2026-11-17T03:05:03.727Z",
+          "lastSeenAt": "2026-12-05T03:46:06.332Z",
+          "misses": 0
+        }
+      ]
+    },
+    "laoyao": {
+      "siteUrl": "https://www.laoyao.cn",
+      "config": {
+        "pageUrl": "https://www.laoyao.cn",
+        "selector": ".home-friends-list a[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:07.621Z",
+      "links": [],
+      "status": "error",
+      "error": "robots.txt unavailable (HTTP 500)"
+    },
+    "luoxiaoshan": {
+      "siteUrl": "https://luoxiaoshan.cn/",
+      "config": {
+        "pageUrl": "https://luoxiaoshan.cn/",
+        "selector": "#web20nextGrid a.friend-card[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:32.651Z",
+      "links": [],
+      "status": "error",
+      "error": "Rendering dependency blocked by robots.txt"
+    },
+    "maplen": {
+      "siteUrl": "https://maplen.top/",
+      "config": {
+        "pageUrl": "https://maplen.top/friends/",
+        "selector": ".friend-grid a.friend-site[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:37.068Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:46:37.068Z",
+      "finalPageUrl": "https://maplen.top/friends/",
+      "links": [
+        {
+          "url": "https://www.jeeger.top/",
+          "text": "JeegerJeeger 的个人网站jeeger.topfriendmet↗",
+          "firstSeenAt": "2026-11-17T03:09:06.072Z",
+          "lastSeenAt": "2026-12-05T03:46:37.068Z",
+          "misses": 0
+        }
+      ]
+    },
+    "orangesai": {
+      "siteUrl": "https://orangesai.com",
+      "config": {
+        "pageUrl": "https://orangesai.com",
+        "selector": "#friends .friends a[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:41.256Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:46:41.256Z",
+      "finalPageUrl": "https://orangesai.com/",
+      "links": [
+        {
+          "url": "https://aaaaaaaj.com/",
+          "text": "AJ",
+          "firstSeenAt": "2026-12-05T03:46:41.256Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://aigocode.com/",
+          "text": "AIGoCode",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://aihot.virxact.com/",
+          "text": "AIHot",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://ailianjinshu.com/",
+          "text": "AI炼金术",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://aiwatch.ai/",
+          "text": "AIwatch",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://alice.fans/",
+          "text": "白艾莉 · Alice",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://bloome.im/",
+          "text": "Bloome",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://ccswitch.io/",
+          "text": "CCSwitch",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://cherryai.com.cn/",
+          "text": "Cherry Studio",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://code.pipellm.ai/",
+          "text": "PipeLLM",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://floatboat.ai/",
+          "text": "Floatboat",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://gaoyang.dev/",
+          "text": "高阳 Sunny",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://happycapy.ai/",
+          "text": "Happycapy",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://kojiyang.me/",
+          "text": "Koji",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://mole.fit/",
+          "text": "Mole",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://newmax.cc/",
+          "text": "牛马AI",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://nexttoken.tv/",
+          "text": "Next Token｜词元之外",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://open-design.ai/",
+          "text": "OpenDesign",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://pexo.ai/",
+          "text": "Pexo",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://renoise.ai/",
+          "text": "Renoise",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://wesight.ai/",
+          "text": "WeSight",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://www.codepilot.sh/",
+          "text": "CodePilot",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://www.dokie.ai/",
+          "text": "Dokie",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://www.guizang.ai/",
+          "text": "歸藏",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.hiapi.ai/",
+          "text": "HiAPI",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://www.laoyao.cn/",
+          "text": "姚金刚",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.medeo.app/",
+          "text": "Medeo",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://www.nemovideo.com/",
+          "text": "NemoVideo",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://www.qiaomu.ai/",
+          "text": "向阳乔木",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.waytoagi.com/",
+          "text": "WaytoAGI",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://xiaohu.ai/",
+          "text": "小互",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xueai.app/",
+          "text": "小山学堂",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://yangpan.com/",
+          "text": "杨攀同学",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-12-05T03:46:41.256Z",
+          "misses": 0
+        },
+        {
+          "url": "https://yizhiyanhua-ai.github.io/fireworks-design",
+          "text": "Firework Design",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        },
+        {
+          "url": "https://youmind.com/",
+          "text": "YouMind",
+          "firstSeenAt": "2026-11-17T03:05:40.595Z",
+          "lastSeenAt": "2026-11-17T03:09:13.914Z",
+          "misses": 1
+        }
+      ]
+    },
+    "qiaomu": {
+      "siteUrl": "https://qiaomu.ai",
+      "config": {
+        "pageUrl": "https://www.qiaomu.ai/",
+        "selector": "footer .links a[data-umami-event=\"friend-link\"][href]"
+      },
+      "checkedAt": "2026-12-05T03:46:45.982Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:46:45.982Z",
+      "finalPageUrl": "https://www.qiaomu.ai/",
+      "links": [
+        {
+          "url": "https://ailianjinshu.com/",
+          "text": "AI 炼金术",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://gaoyang.dev/",
+          "text": "高阳",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://nexttoken.tv/",
+          "text": "Next Token｜词元之外",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://orangesai.com/",
+          "text": "橘子",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.guizang.ai/",
+          "text": "歸藏",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.laoyao.cn/",
+          "text": "姚金刚",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xiaohu.ai/",
+          "text": "小互",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        },
+        {
+          "url": "https://yangpan.com/",
+          "text": "杨攀同学",
+          "firstSeenAt": "2026-11-17T03:09:29.750Z",
+          "lastSeenAt": "2026-12-05T03:46:45.982Z",
+          "misses": 0
+        }
+      ]
+    },
+    "xuwenhao": {
+      "siteUrl": "https://xuwenhao.com",
+      "config": {
+        "pageUrl": "https://xuwenhao.com",
+        "selector": "section.note:last-of-type > ul a[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:50.348Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:46:50.348Z",
+      "finalPageUrl": "https://xuwenhao.com/",
+      "links": [
+        {
+          "url": "https://gaoyang.dev/",
+          "text": "高阳Sunny",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://nexttoken.tv/",
+          "text": "Next Token｜词元之外",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://orangesai.com/",
+          "text": "Orange.AI",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.guizang.ai/",
+          "text": "歸藏的AI资讯",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.laoyao.cn/",
+          "text": "姚金刚的思考空间",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.qiaomu.ai/",
+          "text": "向阳乔木·AI实践笔记",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.waytoagi.com/",
+          "text": "WaytoAGI·通往 AGI 之路",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xiaohu.ai/",
+          "text": "小互·AI解读站",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        },
+        {
+          "url": "https://yangpan.com/",
+          "text": "杨攀同学",
+          "firstSeenAt": "2026-11-17T03:13:55.483Z",
+          "lastSeenAt": "2026-12-05T03:46:50.348Z",
+          "misses": 0
+        }
+      ]
+    },
+    "yangpan": {
+      "siteUrl": "https://yangpan.com",
+      "config": {
+        "pageUrl": "https://yangpan.com/friends",
+        "selector": "main .source-list a.source-link[href]"
+      },
+      "checkedAt": "2026-12-05T03:46:54.879Z",
+      "status": "ok",
+      "lastSuccessAt": "2026-12-05T03:46:54.879Z",
+      "finalPageUrl": "https://yangpan.com/friends",
+      "links": [
+        {
+          "url": "https://aaaaaaaj.com/",
+          "text": "AJ · 设计品味与 AI 小网页",
+          "firstSeenAt": "2026-11-19T13:44:12.070Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://ailianjinshu.com/",
+          "text": "AI 炼金术",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://guizang.ai/",
+          "text": "歸藏的 AI 资讯",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://orangesai.com/",
+          "text": "Orange.AI",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://qiaomu.ai/",
+          "text": "向阳乔木 · AI 实践笔记",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.laoyao.cn/",
+          "text": "姚金刚的思考空间",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://www.waytoagi.com/",
+          "text": "WaytoAGI · 通往 AGI 之路",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        },
+        {
+          "url": "https://xiaohu.ai/",
+          "text": "小互 · AI 解读站",
+          "firstSeenAt": "2026-11-17T03:09:42.942Z",
+          "lastSeenAt": "2026-12-05T03:46:54.879Z",
+          "misses": 0
+        }
+      ]
+    }
+  }
+}

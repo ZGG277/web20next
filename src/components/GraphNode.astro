@@ -1,0 +1,32 @@
+---
+import icons from '../../data/site-icons.json';
+import type { Website } from '../lib/directory';
+interface Props { id: string; website: Website; x: number; y: number; index: number }
+const { id, website, x, y, index } = Astro.props;
+const icon = (icons as Record<string, { siteUrl: string; src: string; kind: string }>)[id];
+const src = icon?.siteUrl === website.url ? icon.src : undefined;
+const initial = Array.from(website.author || website.name)[0];
+const lines: string[] = []; let line = '', width = 0;
+for (const char of website.name) {
+  const size = /[\u0000-\u007f]/.test(char) ? 8 : 16;
+  if (width + size > 176 && line) { lines.push(line.trim()); line = ''; width = 0; }
+  line += char; width += size;
+}
+if (line) lines.push(line.trim());
+const visibleLines = lines.slice(0, 3);
+if (lines.length > 3) visibleLines[2] = visibleLines[2].slice(0, -1) + '…';
+const labelWidth = Math.max(...visibleLines.map(text => [...text].reduce((sum, char) => sum + (/[\u0000-\u007f]/.test(char) ? 8 : 16), 0))) + 12;
+---
+<g transform={`translate(${x} ${y})`} data-graph-node={id} data-x={x} data-y={y}>
+  <g class:list={['graph-node', `graph-node--${index % 3}`]} role="button" tabindex="-1" data-node-id={id} aria-label={website.name} aria-pressed="false" aria-controls="graph-detail" aria-disabled="true">
+    <circle class="graph-node-focus-ring" r="31" aria-hidden="true" />
+    <circle class="graph-node-mark" r="24" aria-hidden="true" />
+    <text class="graph-node-initial" y="7" text-anchor="middle" aria-hidden="true">{initial}</text>
+    {src && <>
+      <circle class="graph-node-image-backdrop" r="22" aria-hidden="true" />
+      <image class="graph-node-image" href={src} x="-22" y="-22" width="44" height="44" clip-path="url(#graph-avatar-clip)" preserveAspectRatio="xMidYMid meet" aria-hidden="true" />
+    </>}
+    <rect class="graph-node-label-background" x={-labelWidth / 2} y="30" width={labelWidth} height={visibleLines.length * 20 + 4} rx="4" aria-hidden="true" />
+    <text class="graph-node-name" text-anchor="middle" aria-hidden="true">{visibleLines.map((text, i) => <tspan x="0" y={46 + i * 20}>{text}</tspan>)}</text>
+  </g>
+</g>

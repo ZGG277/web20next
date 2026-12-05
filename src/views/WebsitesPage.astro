@@ -19,6 +19,7 @@ const t = messages(locale);
       <a class="button" href={localizedPath(locale, 'join')}>{t.shareSite}</a>
     </header>
     <WebsiteList locale={locale} sites={sites} headingLevel="h2" />
+    <p><a href={localizedPath(locale, 'connections')}>{t.connectionsExplore}</a></p>
     <p class="directory-subscribe"><a class="rss-link" href={localizedPath(locale, 'subscribe')}><RssIcon />{t.rssLabel}</a></p>
   </section>
 </SiteLayout>

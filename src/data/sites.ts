@@ -1,13 +1,7 @@
-import { validateWebsiteFiles } from '../lib/directory';
+import { network } from './network';
 
-const files = import.meta.glob('/sites/*.json', { eager: true, import: 'default' });
-const entries = Object.entries(files).sort(([a], [b]) => a.localeCompare(b)).map(([path, data]) => ({
-    filename: path.split('/').pop()!, data,
-  }));
-export const sites = validateWebsiteFiles(entries);
-export const siteRecords = sites.map((website, index) => ({
-  id: entries[index]!.filename.replace(/\.json$/, ''), website,
-}));
+export const siteRecords = network.records;
+export const sites = siteRecords.map(record => record.website);
 
 // Homepage selection is independent of the full directory and RSS order.
 const homepageSiteIds = ['qiaomu', 'guizang', 'orangesai', 'yangpan', 'xiaohu', 'laoyao'];

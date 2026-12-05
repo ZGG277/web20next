@@ -1,0 +1,100 @@
+{
+  "aaaaaaaj": {
+    "siteUrl": "https://aaaaaaaj.com",
+    "src": "/site-icons/aaaaaaaj.png",
+    "sourceUrl": "https://aaaaaaaj.com/assets/favicon.svg",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:57.339Z"
+  },
+  "ailianjinshu": {
+    "siteUrl": "https://ailianjinshu.com",
+    "src": "/site-icons/ailianjinshu.png",
+    "sourceUrl": "https://ailianjinshu.com/favicon.ico",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:52.214Z"
+  },
+  "benx": {
+    "siteUrl": "https://benx.ai/",
+    "src": "/site-icons/benx.png",
+    "sourceUrl": "https://benx.ai/logo.webp",
+    "kind": "avatar",
+    "checkedAt": "2026-11-17T05:33:52.526Z"
+  },
+  "gaoyang": {
+    "siteUrl": "https://gaoyang.dev",
+    "src": "/site-icons/gaoyang.png",
+    "sourceUrl": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%86%3C/text%3E%3C/svg%3E",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:48.904Z"
+  },
+  "guizang": {
+    "siteUrl": "https://guizang.ai",
+    "src": "/site-icons/guizang.png",
+    "sourceUrl": "https://guizang.ai/logo.jpg",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:51.300Z"
+  },
+  "kojiyang": {
+    "siteUrl": "https://kojiyang.me",
+    "src": "/site-icons/kojiyang.png",
+    "sourceUrl": "https://kojiyang.me/favicon.ico",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:35:36.801Z"
+  },
+  "luoxiaoshan": {
+    "siteUrl": "https://luoxiaoshan.cn/",
+    "src": "/site-icons/luoxiaoshan.png",
+    "sourceUrl": "https://luoxiaoshan.cn/static/images/apple-touch-icon.png",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:48.928Z"
+  },
+  "maplen": {
+    "siteUrl": "https://maplen.top/",
+    "src": "/site-icons/maplen.png",
+    "sourceUrl": "https://maplen.top/apple-touch-icon.png",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:53.039Z"
+  },
+  "orangesai": {
+    "siteUrl": "https://orangesai.com",
+    "src": "/site-icons/orangesai.png",
+    "sourceUrl": "https://orangesai.com/favicon.svg",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:53.057Z"
+  },
+  "qiaomu": {
+    "siteUrl": "https://qiaomu.ai",
+    "src": "/site-icons/qiaomu.png",
+    "sourceUrl": "https://qiaomu.ai/favicon.svg",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:35:15.574Z"
+  },
+  "xiaohu": {
+    "siteUrl": "https://xiaohu.ai",
+    "src": "/site-icons/xiaohu.png",
+    "sourceUrl": "https://xiaohu.ai/assets/apple-touch-icon.png",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:34:00.615Z"
+  },
+  "xuwenhao": {
+    "siteUrl": "https://xuwenhao.com",
+    "src": "/site-icons/xuwenhao.png",
+    "sourceUrl": "https://xuwenhao.com/favicon.svg",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:55.239Z"
+  },
+  "yangpan": {
+    "siteUrl": "https://yangpan.com",
+    "src": "/site-icons/yangpan.png",
+    "sourceUrl": "https://yangpan.com/favicon.svg?v=18",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:56.960Z"
+  },
+  "zhouxingai": {
+    "siteUrl": "https://zhouxingai.com/",
+    "src": "/site-icons/zhouxingai.png",
+    "sourceUrl": "data:image/webp;base64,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",
+    "kind": "favicon",
+    "checkedAt": "2026-11-17T05:33:48.591Z"
+  }
+}

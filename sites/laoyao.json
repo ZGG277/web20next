@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "姚金刚的思考空间",
   "url": "https://www.laoyao.cn",
-  "description": "姚金刚的思考空间。"
+  "description": "姚金刚的思考空间。",
+  "linkDiscovery": {
+    "pageUrl": "https://www.laoyao.cn",
+    "selector": ".home-friends-list a[href]"
+  }
 }

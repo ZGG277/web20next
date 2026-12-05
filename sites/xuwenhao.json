@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "蒸汽与魔法·徐文浩",
   "url": "https://xuwenhao.com",
-  "description": "徐文浩的个人网站「蒸汽与魔法」。"
+  "description": "徐文浩的个人网站「蒸汽与魔法」。",
+  "linkDiscovery": {
+    "pageUrl": "https://xuwenhao.com",
+    "selector": "section.note:last-of-type > ul a[href]"
+  }
 }

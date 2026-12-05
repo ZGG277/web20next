@@ -1,0 +1,7 @@
+---
+import ConnectionsPage from '../../views/ConnectionsPage.astro';
+import { localePaths } from '../../i18n';
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+---
+<ConnectionsPage locale={locale} />

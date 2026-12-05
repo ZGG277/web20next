@@ -11,6 +11,7 @@ export interface Website {
   author?: string;
   tags?: string[];
   rss?: string;
+  linkDiscovery?: { pageUrl: string; selector: string };
   works?: { title: string; url: string }[];
 }
 
@@ -62,6 +63,14 @@ export function validateWebsiteFiles(files: WebsiteFile[]): Website[] {
       if (urls.has(normalized)) throw new Error(`Website already exists in ${urls.get(normalized)}`);
       urls.set(normalized, filename);
       if (data.rss) normalizeUrl(data.rss);
+      if (data.linkDiscovery) {
+        normalizeUrl(data.linkDiscovery.pageUrl);
+        const home = new URL(data.url);
+        const page = new URL(data.linkDiscovery.pageUrl);
+        if (home.hostname.replace(/^www\./, '') !== page.hostname.replace(/^www\./, '') || page.port || page.hash) {
+          throw new Error('The link discovery page must belong to the submitted website, without a port or fragment');
+        }
+      }
       for (const work of data.works ?? []) normalizeUrl(work.url);
     } catch (error) {
       throw new Error(`${filename}: ${error instanceof Error ? error.message : String(error)}`);
