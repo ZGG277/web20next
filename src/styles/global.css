@@ -70,6 +70,9 @@
 .graph-option-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; background: var(--sky); color: var(--ink); font-size: var(--text-small); }
 .graph-option-icon--all { background: var(--green); }
 .graph-wander { border: 0; border-radius: var(--radius-button); padding: 0 var(--space-4); min-height: var(--control-height); line-height: var(--control-line-height); background: var(--green); color: var(--ink); font-weight: 700; cursor: pointer; }
+.graph-link-toggle { margin-inline-start: auto; border: 1px solid var(--line); border-radius: var(--radius-button); padding: 0 var(--space-3); min-height: var(--control-height); background: var(--white); color: var(--muted); font-size: var(--text-small); line-height: var(--control-line-height); cursor: pointer; }
+.graph-link-toggle:hover { background: var(--paper); color: var(--ink); }
+.graph-link-toggle[aria-pressed="true"] { border-color: var(--blue); background: var(--sky); color: var(--blue); font-weight: 700; }
 .graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; border: 1px solid var(--line); border-radius: var(--radius-panel); overflow: hidden; }
 .graph-figure { min-width: 0; margin: 0; background: var(--white); }
 .graph-stage { position: relative; background-image: radial-gradient(var(--line) .8px, transparent .8px); background-size: 22px 22px; }
@@ -80,7 +83,9 @@
 .graph-edge--stale { stroke-dasharray: 5 5; }
 .graph-edge.is-active { opacity: .95; stroke-width: 2; }
 .graph-edge--mutual.is-active { stroke-width: 3.2; }
-.graph-edge.is-muted { opacity: .06; }
+[data-graph-mode="overview"] .graph-edge:not(.graph-edge--mutual),
+[data-graph-mode="focused"] .graph-edge:not(.is-active) { visibility: hidden; }
+[data-graph-mode="overview"] .graph-edge--mutual { stroke-width: 1.5; opacity: .34; }
 #graph-arrow path { fill: none; stroke: var(--muted); stroke-width: 1.2; }
 .graph-node { cursor: pointer; outline: none; }
 .graph-node-mark { fill: var(--sky); stroke: var(--blue); stroke-width: 1.5; }
@@ -88,6 +93,7 @@
 .graph-node--1 .graph-node-mark { fill: var(--green); stroke: #697c48; }
 .graph-node--1 .graph-node-initial { fill: var(--ink); }
 .graph-node--2 .graph-node-mark { fill: var(--paper); }
+[data-graph-mode="overview"] .graph-node-mark { stroke: #9badcb; }
 .graph-node-focus-ring { fill: none; stroke: var(--blue); stroke-width: 2; visibility: hidden; }
 .graph-node:is(:hover, :focus-visible) .graph-node-focus-ring { visibility: visible; }
 .graph-node[aria-pressed="true"] .graph-node-focus-ring { visibility: visible; stroke: var(--green); stroke-width: 5; }
@@ -109,11 +115,14 @@
 .graph-profile-icon { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--sky); color: var(--blue); font-weight: 700; }
 [data-graph-node].is-muted { opacity: .3; }
 [data-graph-node].is-muted:focus-within, [data-graph-node].is-muted:hover { opacity: 1; }
+[data-graph-node].is-muted:not(:hover, :focus-within) :is(.graph-node-name, .graph-node-label-background) { visibility: hidden; }
 .graph-camera { display: flex; gap: var(--space-1); position: absolute; bottom: var(--space-3); left: var(--space-3); padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-button); background: var(--white); }
 .graph-camera button { display: grid; place-items: center; border: 0; border-radius: var(--radius-small); background: var(--white); color: var(--ink); width: 44px; height: 44px; padding: 0; cursor: pointer; }
 .graph-camera button:hover { background: var(--sky); }
 .graph-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-caption); }
 .graph-legend, .graph-legend > span { display: inline-flex; gap: var(--space-3); align-items: center; }
+.graph-overview-note, [data-graph-mode="overview"] .graph-legend { display: none; }
+[data-graph-mode="overview"] .graph-overview-note { display: inline; }
 .graph-legend > span { gap: var(--space-1); }
 .graph-legend i { font-size: 18px; font-style: normal; line-height: 1; }
 .graph-legend-mutual { color: var(--blue); background: var(--green); border-radius: 4px; padding-inline: 4px; }

@@ -8,6 +8,8 @@ export default {
   graphIntro: "Every website is someone’s corner of the internet. Follow a link and meet the next one.",
   graphChoose: "Start somewhere",
   graphAll: "All websites",
+  graphAllLinks: "All links",
+  graphOverviewNote: "Overview: mutual links only",
   graphWander: "Take a wander",
   graphTitle: "Connections between personal websites",
   graphZoomIn: "Zoom in",

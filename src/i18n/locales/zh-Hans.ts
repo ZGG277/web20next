@@ -6,6 +6,8 @@ export default {
   graphIntro: "每个网站，都是一个人的小天地。沿着一条链接，去认识另一个人。",
   graphChoose: "从这里出发",
   graphAll: "所有网站",
+  graphAllLinks: "全部连线",
+  graphOverviewNote: "总览仅显示互链",
   graphWander: "随便逛逛",
   graphTitle: "个人网站之间的连接图",
   graphZoomIn: "放大",
