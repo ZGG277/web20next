@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "高阳",
   "url": "https://gaoyang.dev",
-  "description": "高阳的个人网站。"
+  "description": "高阳的个人网站。",
+  "linkDiscovery": {
+    "pageUrl": "https://gaoyang.dev/friends",
+    "selector": "main #about > ul a[href]"
+  }
 }

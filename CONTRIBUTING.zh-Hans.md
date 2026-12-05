@@ -6,6 +6,12 @@ Web 2.0 Next 通过 GitHub Pull Request 接收个人网站的加入、更新和�
 
 项目仓库：https://github.com/web20next/web20next
 
+## 加入公开网络
+
+资料经维护者审核合并后，只要收到其他已提交网站的一条已验证引用，就符合公开展示条件。每条入链都算一票，即使来源网站还在等待公开展示。无需回链；自链、未验证的链接及超过七天未确认的证据不计票。
+
+没有已验证入链的网站不出现在首页、名录、关系图、详情页、RSS 或 JSON 接口中。JSON 仍保留在 `sites/`，再次验证到入链后可恢复展示。自动扫描覆盖所有已提交且配置了 `linkDiscovery` 的网站。未知扫描规则保持未配置。
+
 ## 收录范围
 
 **名录只接受个人网站，不接受业务网站。** 判断依据是网站的主要目的，而不是是否由一个人经营或是否免费。
@@ -25,7 +31,7 @@ Web 2.0 Next 通过 GitHub Pull Request 接收个人网站的加入、更新和�
 5. 执行 `npm ci`、`npm run validate:directory`、`npm test`、`npm run check` 和 `npm run build`。
 6. 使用 Conventional Commits，例如 `feat(directory): add my-site`。原则上一个 PR 处理一个网站，避免混入无关代码或资料。
 7. 向 `web20next/web20next` 的当前默认分支提交 PR，并填写 [PR 模板](.github/PULL_REQUEST_TEMPLATE/site.zh-Hans.md)。说明与站主的关系、公开收录授权、可公开的资料来源和实际检查结果。中英文模板要求提供相同的信息。
-8. 等待维护者审核；按反馈修改同一个 PR。合并后，网站会在下一次成功部署时进入名录。提交成功、合并成功、上线成功是不同状态。
+8. 等待维护者审核；按反馈修改同一个 PR。合并后，JSON 保存在源码仓库。验证到一条入链并成功部署后，网站进入公开名录。
 
 如果仓库暂时无法访问，先保留资料文件和 PR 正文，不要向相似名称的仓库投稿，也不要声称已经完成提交。
 
@@ -43,6 +49,7 @@ Web 2.0 Next 通过 GitHub Pull Request 接收个人网站的加入、更新和�
 | `author` | 选填，1–80 字符 | 站主希望公开的显示名，不要求实名 |
 | `tags` | 选填，最多 5 项 | 每项 1–24 字符，不重复 |
 | `rss` | 选填 | 网站已有的 RSS 或 Atom 地址 |
+| `linkDiscovery` | 选填 | 公开友链页 `pageUrl` 与 CSS `selector`，见[发现规则](docs/link-discovery.md) |
 | `works` | 选填，最多 3 项 | 每项包含 `title`（1–100 字符）和 `url` |
 | `$schema` | 选填 | 固定为 `../schemas/site.schema.json`，供编辑器校验 |
 

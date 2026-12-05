@@ -1,0 +1,168 @@
+{
+  "aaaaaaaj": {
+    "siteUrl": "https://aaaaaaaj.com",
+    "resolvedUrl": "https://aaaaaaaj.com",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://aaaaaaaj.com"
+    ],
+    "note": "Homepage network-neighbour links in #nbp."
+  },
+  "ailianjinshu": {
+    "siteUrl": "https://ailianjinshu.com",
+    "resolvedUrl": "https://ailianjinshu.com",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://ailianjinshu.com"
+    ],
+    "note": "Homepage friend-links list."
+  },
+  "benx": {
+    "siteUrl": "https://benx.ai/",
+    "resolvedUrl": "https://benx.ai/",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://benx.ai/"
+    ],
+    "note": "Footer navigation and friend links currently point to a community and a tool; neither is a member."
+  },
+  "gaoyang": {
+    "siteUrl": "https://gaoyang.dev",
+    "resolvedUrl": "https://gaoyang.dev",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://gaoyang.dev",
+      "https://gaoyang.dev/friends"
+    ],
+    "note": "Dedicated friends page linked from the main navigation."
+  },
+  "guaguaspace": {
+    "siteUrl": "https://guaguaspace.cn/",
+    "resolvedUrl": "https://guaguaspace.cn",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "not-found",
+    "inspectedUrls": [
+      "https://guaguaspace.cn/"
+    ],
+    "note": "Homepage links section contains the author’s own contact channels; no friend-link page found."
+  },
+  "guizang": {
+    "siteUrl": "https://guizang.ai",
+    "resolvedUrl": "https://www.guizang.ai/",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "not-found",
+    "inspectedUrls": [
+      "https://guizang.ai",
+      "https://www.guizang.ai/about"
+    ],
+    "note": "Homepage and linked about page have no identified friend-link region."
+  },
+  "kojiyang": {
+    "siteUrl": "https://kojiyang.me",
+    "resolvedUrl": "https://kojiyang.me",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "not-found",
+    "inspectedUrls": [
+      "https://kojiyang.me"
+    ],
+    "note": "Rendered homepage contains personal accounts, projects and inspiration links; no identified friend-link region."
+  },
+  "laoyao": {
+    "siteUrl": "https://www.laoyao.cn",
+    "resolvedUrl": "https://www.laoyao.cn",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://www.laoyao.cn"
+    ],
+    "note": "Homepage has a friend-link list. robots.txt currently returns HTTP 500; scheduled scanning must wait for recovery."
+  },
+  "luoxiaoshan": {
+    "siteUrl": "https://luoxiaoshan.cn/",
+    "resolvedUrl": "https://luoxiaoshan.cn",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://luoxiaoshan.cn/"
+    ],
+    "note": "Homepage friend cards are rendered by JavaScript from the owner-approved list; HTML alone has an empty container."
+  },
+  "maplen": {
+    "siteUrl": "https://maplen.top/",
+    "resolvedUrl": "https://maplen.top/",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://maplen.top/",
+      "https://maplen.top/friends/"
+    ],
+    "note": "Dedicated friends page currently links to Jeeger, who is not in the directory."
+  },
+  "orangesai": {
+    "siteUrl": "https://orangesai.com",
+    "resolvedUrl": "https://orangesai.com",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://orangesai.com"
+    ],
+    "note": "Homepage friends list."
+  },
+  "qiaomu": {
+    "siteUrl": "https://qiaomu.ai",
+    "resolvedUrl": "https://www.qiaomu.ai/",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://qiaomu.ai"
+    ],
+    "note": "Footer friend links identified by the friend-link event attribute."
+  },
+  "xiaohu": {
+    "siteUrl": "https://xiaohu.ai",
+    "resolvedUrl": "https://xiaohu.ai",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "not-found",
+    "inspectedUrls": [
+      "https://xiaohu.ai",
+      "https://xiaohu.ai/about/"
+    ],
+    "note": "Homepage and linked about page contain own products and accounts; no identified friend-link region."
+  },
+  "xuwenhao": {
+    "siteUrl": "https://xuwenhao.com",
+    "resolvedUrl": "https://xuwenhao.com",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://xuwenhao.com"
+    ],
+    "note": "Final note section is labelled FRIENDS and contains a link list."
+  },
+  "yangpan": {
+    "siteUrl": "https://yangpan.com",
+    "resolvedUrl": "https://yangpan.com",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "configured",
+    "inspectedUrls": [
+      "https://yangpan.com",
+      "https://yangpan.com/friends"
+    ],
+    "note": "Dedicated friends page linked from the footer."
+  },
+  "zhouxingai": {
+    "siteUrl": "https://zhouxingai.com/",
+    "resolvedUrl": "https://zhouxingai.com",
+    "checkedAt": "2026-11-17T03:04:45.409Z",
+    "status": "not-found",
+    "inspectedUrls": [
+      "https://zhouxingai.com/",
+      "https://zhouxingai.com/contact/"
+    ],
+    "note": "Homepage and contact page contain no identified friend-link region."
+  }
+}

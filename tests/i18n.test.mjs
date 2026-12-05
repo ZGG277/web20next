@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { locales, localeCodes, defaultLocale, messages, localizedPath, localePaths } from '../src/i18n/index.ts';
+import { locales, localeCodes, defaultLocale, messages, localizedPath, localePaths, websitePath } from '../src/i18n/index.ts';
 
 test('English is the default and Chinese has its own stable prefix', () => {
   assert.equal(defaultLocale, 'en');
   assert.equal(localizedPath('en'), '/');
   assert.equal(localizedPath('en', 'join'), '/join');
+  assert.equal(websitePath('en', 'yangpan'), '/websites/yangpan');
+  assert.equal(websitePath('zh-Hans', 'yangpan'), '/zh/websites/yangpan');
   assert.equal(localizedPath('zh-Hans'), '/zh');
   assert.equal(localizedPath('zh-Hans', 'join'), '/zh/join');
   assert.deepEqual(localePaths().find((path) => path.props.locale === 'zh-Hans'), { params: { locale: 'zh' }, props: { locale: 'zh-Hans' } });

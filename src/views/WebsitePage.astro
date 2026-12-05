@@ -1,0 +1,39 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WebsiteConnections from '../components/WebsiteConnections.astro';
+import RssIcon from '../components/RssIcon.astro';
+import { messages, localizedPath, type Locale } from '../i18n';
+import type { SiteRecord } from '../lib/connections';
+interface Props { locale: Locale; record: SiteRecord }
+const { locale, record: { id, website } } = Astro.props;
+const t = messages(locale);
+---
+<SiteLayout locale={locale} page={`websites/${id}`} title={`${website.name} · Web 2.0 Next`} description={website.description}>
+  <article class="website-profile">
+    <nav class="profile-breadcrumbs" aria-label={t.profileLocation}>
+      <a href={localizedPath(locale, 'websites')}>{t.directory}</a><span aria-hidden="true">/</span><span aria-current="page">{website.name}</span>
+    </nav>
+    <header class="profile-header">
+      <div>
+        <h1>{website.name}</h1>
+        <p class="profile-description">{website.description}</p>
+        <p class="profile-byline">{website.author && <span>{t.profileAuthor} {website.author}</span>}<a href={website.url} rel="ugc">{new URL(website.url).host}</a></p>
+        {!!website.tags?.length && <ul class="profile-tags" role="list" aria-label={t.topicsLabel}>{website.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      </div>
+      <div class="profile-actions">
+        <a class="button" href={website.url} rel="ugc">{t.profileVisit}</a>
+        {website.rss && <a class="rss-link" href={website.rss} rel="ugc"><RssIcon />{t.profileSubscribe}</a>}
+      </div>
+    </header>
+    {!!website.works?.length && <section class="profile-works">
+      <h2>{t.profileWorks}</h2>
+      <ul role="list">{website.works.map((work) => <li><a href={work.url} rel="ugc">{work.title}</a></li>)}</ul>
+    </section>}
+    <div class="profile-network-heading"><p>{t.profileConnectionsNote}</p><a href={localizedPath(locale, 'connections')}>{t.profileAllConnections}</a></div>
+    <WebsiteConnections locale={locale} id={id} />
+    <footer class="profile-footer">
+      {website.linkDiscovery && <a href={website.linkDiscovery.pageUrl} rel="ugc">{t.profileFriendPage}</a>}
+      <p class="connection-note">{t.connectionsFreshness}</p>
+    </footer>
+  </article>
+</SiteLayout>

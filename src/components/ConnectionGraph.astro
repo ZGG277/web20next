@@ -1,0 +1,76 @@
+---
+import SiteIcon from './SiteIcon.astro';
+import WebsitePicker from './WebsitePicker.astro';
+import GraphNode from './GraphNode.astro';
+import GraphControlIcon from './GraphControlIcon.astro';
+import { siteRecords } from '../data/sites';
+import { connections } from '../data/connections';
+import { groupSiteConnections } from '../lib/connections';
+import { layoutConnections } from '../lib/graph-layout';
+import { messages, websitePath, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages(locale);
+const graph = layoutConnections(siteRecords, connections);
+const byId = new Map(siteRecords.map(({ id, website }) => [id, website]));
+---
+<div class="connection-explorer" data-connection-graph>
+  <div class="graph-toolbar" hidden data-graph-controls>
+    <WebsitePicker locale={locale} />
+    <button type="button" class="graph-wander" data-graph-random>{t.graphWander}</button>
+  </div>
+  <div class="graph-layout">
+    <figure class="graph-figure">
+      <div class="graph-stage">
+        <svg class="connection-graph" viewBox={`0 0 ${graph.width} ${graph.height}`} data-width={graph.width} data-height={graph.height} role="group" aria-label={t.graphTitle} aria-describedby="graph-help">
+          <defs><clipPath id="graph-avatar-clip"><circle r="22" /></clipPath><marker id="graph-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7" /></marker></defs>
+          <g class="graph-edges" aria-hidden="true">{graph.edges.map(edge => <path d={edge.path} class:list={['graph-edge', { 'graph-edge--mutual': edge.mutual, 'graph-edge--stale': edge.stale }]} data-source={edge.source} data-target={edge.target} marker-end="url(#graph-arrow)" marker-start={edge.mutual ? 'url(#graph-arrow)' : undefined} />)}</g>
+          {graph.nodes.map((node, index) => <GraphNode {...node} website={byId.get(node.id)!} index={index} />)}
+        </svg>
+        <div class="graph-camera" data-graph-controls hidden>
+          <button type="button" data-zoom="in" aria-label={t.graphZoomIn} title={t.graphZoomIn}><GraphControlIcon name="zoom-in" /></button>
+          <button type="button" data-zoom="out" aria-label={t.graphZoomOut} title={t.graphZoomOut}><GraphControlIcon name="zoom-out" /></button>
+          <button type="button" data-graph-default-scale aria-label={t.graphDefaultScale} title={t.graphDefaultScale}><GraphControlIcon name="reset-scale" /></button>
+          <button type="button" data-graph-reset aria-label={t.graphReset} title={t.graphReset}><GraphControlIcon name="fit" /></button>
+        </div>
+      </div>
+      <figcaption id="graph-help">
+        <span class="graph-legend"><span><i class="graph-legend-mutual" aria-hidden="true">⇄</i>{t.connectionsMutual}</span><span><i aria-hidden="true">→</i>{t.graphOneWay}</span>{graph.edges.some(edge => edge.stale) && <span><i aria-hidden="true">┄</i>{t.connectionsStale}</span>}</span>
+        <span>{t.graphHelp}</span>
+      </figcaption>
+    </figure>
+    <aside class="graph-detail" id="graph-detail" aria-label={t.graphDetail}>
+      <div data-graph-intro>
+        <span class="graph-intro-mark" aria-hidden="true">↗<span>⌂</span>↙</span>
+        <h2>{t.graphInvitation}</h2>
+        <p>{t.graphInvitationText}</p>
+        <p class="graph-soft-note">{t.graphEqual}</p>
+      </div>
+      {siteRecords.map(({ id, website }) => {
+        const grouped = groupSiteConnections(id, connections);
+        const groups = [
+          { label: t.connectionsMutual, symbol: '⇄', rows: grouped.mutual.map(pair => ({ id: pair.forward.target, stale: false })) },
+          { label: t.connectionsOutgoing, symbol: '→', rows: grouped.outgoing.map(edge => ({ id: edge.target, stale: edge.stale })) },
+          { label: t.connectionsIncoming, symbol: '←', rows: grouped.incoming.map(edge => ({ id: edge.source, stale: edge.stale })) },
+        ];
+        return <article data-graph-profile={id} hidden>
+          <header class="graph-profile-summary">
+          <div class="graph-profile-heading"><span class="graph-profile-icon"><SiteIcon id={id} website={website} /></span><h2 tabindex="-1">{website.name}</h2></div>
+          <p>{website.description}</p>
+          {website.author && <p class="graph-soft-note">{t.profileAuthor} {website.author}</p>}
+          <a class="graph-profile-link" href={websitePath(locale, id)}>{t.graphOpenProfile}</a>
+          </header>
+          <div class="graph-neighbours" tabindex="0" role="region" aria-label={t.profileAllConnections}>{groups.filter(group => group.rows.length).map((group, index) => <>
+            <h3 class={`graph-group-heading graph-group-heading--${index}`} id={`graph-${id}-group-${index}`}><span aria-hidden="true">{group.symbol}</span> {group.label}</h3>
+            <ul role="list" aria-labelledby={`graph-${id}-group-${index}`}>{group.rows.map(row => <li><button type="button" data-neighbour={row.id}>{byId.get(row.id)!.name}</button>{row.stale && <span class="connection-badge">{t.connectionsStale}</span>}</li>)}</ul>
+          </>)}{groups.every(group => !group.rows.length) && <p class="graph-soft-note">{t.graphNoLinks}</p>}</div>
+        </article>;
+      })}
+    </aside>
+  </div>
+  <p class="graph-status" role="status" aria-live="polite" data-graph-status></p>
+  <noscript><p>{t.graphNoScript}</p><ul>{siteRecords.map(({ id, website }) => <li><a href={websitePath(locale, id)}>{website.name}</a></li>)}</ul></noscript>
+</div>
+<script>
+  import '../scripts/connection-graph';
+</script>

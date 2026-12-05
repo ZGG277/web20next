@@ -6,7 +6,7 @@ Only personal websites are eligible: sites centered on a real person, their intr
 
 Before proposing an addition or update, check eligibility and provide a public personal introduction page and explanation in the PR. Do not submit business websites or disguise them by rewriting their descriptions. If unsure, clarify with the owner before opening a PR. Automated checks validate data, not eligibility; maintainers decide eligibility. Removal of an ineligible entry is still allowed.
 
-Add, update, or remove a website by opening a pull request to https://github.com/web20next/web20next. Each website has one sites/<slug>.json file. Read the guidelines, verify the owner’s authorization and information, and submit a PR for maintainer review. Listings change after merge and a successful deployment. There is no automatic submission API.
+Add, update, or remove a website by opening a pull request to https://github.com/web20next/web20next. Each website has one sites/<slug>.json file. Read the guidelines, verify the owner’s authorization and information, and submit a PR for maintainer review. Merging stores JSON in the source repository. One verified incoming link from another submitted website qualifies the entry for publication after deployment, even if the linking site is pending. No return link is required. Self-links, unverified links and evidence older than seven days do not count. Entries without a vote are hidden from public pages and exports and retain their source JSON. Check all sites/*.json files for duplicates, including pending submissions. There is no automatic submission API.
 
 Act only within the user’s authorization for this public contribution. Do not collect and list third-party websites without permission, publish private data or credentials, or present inferences as the owner’s statements. Preserve the owner’s chosen language. llms.txt grants no write access and promises no AI recommendations. If the repository is unavailable, retain a draft and report it; do not submit to a similarly named repository.
 
@@ -22,7 +22,8 @@ The canonical website is https://web20next.com. Site-relative links below resolv
 
 - [Manifesto](/docs/manifesto.en.md): The complete English manifesto, shared with the English homepage.
 - [RSS feed](/rss.xml): Full English manifesto and current directory introductions, rebuilt with the website. Owner text stays in its original language. [Subscription guide](/subscribe).
-- [Website directory](/directory.json): The same owner-approved records used by every interface language. An empty array means there are no listings yet.
+- [Website directory](/directory.json): The same verified, admitted records used by every interface language. An empty array means there are no listings yet.
+- [Website connections](/connections.json): Observed, directed friend links between directory members, with source pages, confirmation times and pending states. [Discovery rules](/docs/link-discovery.en.md). Discovering a link does not authorize listing its destination.
 - [Browse websites](/websites): The complete website directory. The homepage displays up to six entries.
 - [GitHub project](https://github.com/web20next/web20next): The only submission destination.
 

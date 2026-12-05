@@ -1,5 +1,9 @@
 {
   "name": "Ben",
   "url": "https://benx.ai/",
-  "description": "记录从产品经理到全栈开发的经历，分享 AI 编程实践和个人项目。"
+  "description": "记录从产品经理到全栈开发的经历，分享 AI 编程实践和个人项目。",
+  "linkDiscovery": {
+    "pageUrl": "https://benx.ai/",
+    "selector": "footer .space-y-6:has(> h4) > .space-y-2 a[href][target=\"_blank\"]"
+  }
 }

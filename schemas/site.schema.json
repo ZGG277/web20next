@@ -15,6 +15,14 @@
       "items": { "type": "string", "$ref": "#/$defs/plainText", "minLength": 1, "maxLength": 24, "pattern": "\\S" }
     },
     "rss": { "$ref": "#/$defs/webUrl" },
+    "linkDiscovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pageUrl", "selector"],
+      "properties": {
+        "pageUrl": { "$ref": "#/$defs/webUrl" },
+        "selector": { "type": "string", "$ref": "#/$defs/plainText", "minLength": 1, "maxLength": 500, "pattern": "\\S" }
+      }
+    },
     "works": {
       "type": "array", "maxItems": 3,
       "items": {

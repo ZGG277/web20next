@@ -9,5 +9,9 @@
     "写作",
     "技术"
   ],
-  "rss": "https://maplen.top/rss.xml"
+  "rss": "https://maplen.top/rss.xml",
+  "linkDiscovery": {
+    "pageUrl": "https://maplen.top/friends/",
+    "selector": ".friend-grid a.friend-site[href]"
+  }
 }

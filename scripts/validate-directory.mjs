@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { validateWebsiteFiles } from '../src/lib/directory.ts';
+import { validateSelector } from './lib/link-extract.mjs';
 
 try {
   const directory = new URL('../sites/', import.meta.url);
@@ -12,7 +13,9 @@ try {
     }
     files.push({ filename: entry.name, data: JSON.parse(await readFile(new URL(entry.name, directory), 'utf8')) });
   }
-  validateWebsiteFiles(files);
+  for (const website of validateWebsiteFiles(files)) {
+    if (website.linkDiscovery) validateSelector(website.linkDiscovery.selector);
+  }
   console.log(`Directory validation passed: ${files.length} websites.`);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

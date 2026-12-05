@@ -1,0 +1,26 @@
+---
+import icons from '../../data/site-icons.json';
+import type { Website } from '../lib/directory';
+interface Props { id: string; website: Website }
+const { id, website } = Astro.props;
+const discovered = (icons as Record<string, { siteUrl: string; src: string; kind: string }>)[id];
+const icon = discovered?.siteUrl === website.url ? discovered : undefined;
+const src = icon?.src;
+const initial = Array.from(website.author || website.name).slice(0, 1).join('');
+---
+<span class:list={['site-icon', { 'site-icon--avatar': icon?.kind === 'avatar' }]} aria-hidden="true">
+  <span class="site-icon-fallback">{initial}</span>
+  {src && <img src={src} width="48" height="48" alt="" decoding="async" referrerpolicy="no-referrer" data-site-icon hidden />}
+</span>
+<script>
+  document.querySelectorAll<HTMLImageElement>('[data-site-icon]').forEach((image) => {
+    const update = () => {
+      const loaded = image.naturalWidth > 0;
+      image.hidden = !loaded;
+      image.parentElement?.classList.toggle('has-image', loaded);
+    };
+    image.addEventListener('load', update);
+    image.addEventListener('error', update);
+    if (image.complete) update();
+  });
+</script>

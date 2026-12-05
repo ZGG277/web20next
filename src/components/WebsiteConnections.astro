@@ -1,0 +1,37 @@
+---
+import { siteRecords } from '../data/sites';
+import { connections } from '../data/connections';
+import { groupSiteConnections, type Connection } from '../lib/connections';
+import { messages, websitePath, type Locale } from '../i18n';
+interface Props { locale: Locale; id: string }
+const { locale, id } = Astro.props;
+const t = messages(locale);
+const byId = new Map(siteRecords.map((record) => [record.id, record.website]));
+const { mutual, outgoing, incoming } = groupSiteConnections(id, connections);
+const pending = (edge: Connection) => edge.stale || connections.some((other) => other.source === edge.target && other.target === edge.source && other.stale);
+const groups = [
+  { id: 'mutual', label: t.connectionsMutual, symbol: '⇄', rows: mutual.map((pair) => ({ neighbour: pair.forward.target, pending: false, evidence: [pair.forward, pair.reverse] })) },
+  { id: 'outgoing', label: t.connectionsOutgoing, symbol: '→', rows: outgoing.map((edge) => ({ neighbour: edge.target, pending: pending(edge), evidence: [edge] })) },
+  { id: 'incoming', label: t.connectionsIncoming, symbol: '←', rows: incoming.map((edge) => ({ neighbour: edge.source, pending: pending(edge), evidence: [edge] })) },
+];
+const date = (value: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value));
+---
+<div class="profile-connections">
+  {groups.map((group) => <section id={group.id} class:list={['profile-connection-group', { 'profile-connection-group--mutual': group.id === 'mutual' }]}>
+    <h2><span aria-hidden="true">{group.symbol}</span> {group.label} <span class="connection-count">{group.rows.length}</span></h2>
+    {group.rows.length ? <>
+      <ul class="profile-neighbours" role="list">{group.rows.map((row) => <li>
+        <a href={websitePath(locale, row.neighbour)}>{byId.get(row.neighbour)!.name}</a>
+        {row.pending && <span class="connection-badge">{t.connectionsStale}</span>}
+      </li>)}</ul>
+      <details class="profile-evidence">
+        <summary>{t.profileEvidence}</summary>
+        <ul role="list">{group.rows.flatMap((row) => row.evidence).map((edge) => <li>
+          <a href={edge.sourcePage} rel="ugc">{t.connectionsDirection.replace('{source}', byId.get(edge.source)!.name).replace('{target}', byId.get(edge.target)!.name)}</a>
+          <span>{t.connectionsChecked} <time datetime={edge.lastSeenAt}>{date(edge.lastSeenAt)}</time></span>
+          {edge.stale && <span>{t.connectionsStale}</span>}
+        </li>)}</ul>
+      </details>
+    </> : <p class="profile-empty">{t.profileNoConnections}</p>}
+  </section>)}
+</div>

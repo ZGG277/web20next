@@ -1,0 +1,9 @@
+---
+import WebsitePage from '../../views/WebsitePage.astro';
+import { siteRecords } from '../../data/sites';
+export function getStaticPaths() {
+  return siteRecords.map((record) => ({ params: { slug: record.id }, props: { record } }));
+}
+const { record } = Astro.props;
+---
+<WebsitePage locale="en" record={record} />

@@ -6,6 +6,12 @@ We use GitHub pull requests to add, update, and remove personal websites. Each e
 
 Repository: https://github.com/web20next/web20next
 
+## Joining the public network
+
+After maintainer review and merge, a website qualifies for public listing once another submitted website links to it and the link is verified. Each incoming reference counts as a vote, even if its source is still waiting to be listed. No return link is required. Self-links, unverified links and evidence older than seven days do not count.
+
+Without a verified incoming link, a website stays out of the homepage, directory, graph, profiles, RSS, and JSON endpoints. Its JSON remains in `sites/`, and the website can return once a vote is verified. Scanning covers every submitted website with `linkDiscovery`. Leave unknown discovery rules unconfigured.
+
 ## Eligible websites
 
 **This directory accepts personal websites only, not business websites.** Eligibility depends on the website’s main purpose, not whether it is run by one person or is free to use.
@@ -25,7 +31,7 @@ For additions and updates, explain why the site qualifies and link to a public p
 5. Run `npm ci`, `npm run validate:directory`, `npm test`, `npm run check`, and `npm run build`.
 6. Use Conventional Commits, for example `feat(directory): add my-site`. Normally, one PR should cover one website, without unrelated code or data changes.
 7. Open a PR against the current default branch of `web20next/web20next`. Fill in the [English PR template](.github/pull_request_template.md), including your relationship to the owner, their consent, public sources, and the checks you actually ran. The Chinese and English templates request the same information.
-8. Respond to maintainers’ feedback in the same PR. An accepted entry appears after the PR is merged and the website is successfully deployed. Submission, merge, and publication are separate states.
+8. Respond to maintainers’ feedback in the same PR. Merge stores the entry in the source repository. It appears after an incoming link is verified and the website is successfully deployed.
 
 If the repository is unavailable, keep the entry and PR description as drafts. Do not submit them to a similarly named repository or claim that submission succeeded.
 
@@ -43,6 +49,7 @@ Keep website JSON files directly in `sites/`, with no subdirectories. Use lowerc
 | `author` | Optional; 1–80 characters | Public display name; a legal name is not required |
 | `tags` | Optional; at most 5 unique items | Each tag has 1–24 characters |
 | `rss` | Optional | Existing RSS or Atom feed URL |
+| `linkDiscovery` | Optional | Public friend-link `pageUrl` and CSS `selector`; see [discovery rules](docs/link-discovery.en.md) |
 | `works` | Optional; at most 3 items | Each item has a `title` of 1–100 characters and a `url` |
 | `$schema` | Optional | Exactly `../schemas/site.schema.json`, for editor validation |
 

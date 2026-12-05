@@ -16,7 +16,7 @@ Only personal websites are eligible for the directory; business websites are not
 
 Give your agent the Web 2.0 Next address and your website address. The [participation page](https://web20next.com/join) provides a message to copy; [how it works](https://web20next.com/how-it-works) explains the route from a proposed entry to the published directory.
 
-Entries are added, updated, and removed through GitHub pull requests to this repository. Each website has one `sites/<slug>.json` file, submitted by its owner or an authorized representative. Maintainers review submissions; the directory updates after merge and a successful website deployment. There is no automatic submission API.
+Entries are added, updated, and removed through GitHub pull requests to this repository. Each website has one `sites/<slug>.json` file, submitted by its owner or an authorized representative. Maintainers review submissions. Merging stores the JSON; public listing requires one verified link from another submitted website and a successful deployment. Pending entries remain in the source repository, and scanning continues for configured entries. There is no automatic submission API.
 
 - [Contribution guide](CONTRIBUTING.md): consent, fields, checks, review, corrections, and removal.
 - [Agent guide](docs/agent-guide.en.md): sources, authorization, branches, and PR submission.
@@ -24,7 +24,7 @@ Entries are added, updated, and removed through GitHub pull requests to this rep
 - `/llms.txt`: the English agent entry for every interface language. Discovery support varies between agents; the HTML discovery link does not guarantee automatic reading.
 - `/directory.json` and `/rss.xml`: the full directory and the English feed, including the manifesto. Owner-submitted text stays in its original language.
 
-The homepage features the websites of Next Token’s four co-hosts—Yang Pan, Xiangyang Qiaomu, Guizang, and Orange—alongside Xiaohu and Yao Jingang. The complete directory, RSS feeds, and JSON export use all records. Public availability alone does not authorize listing someone else's website.
+The homepage draws from its configured selection only when those websites qualify for the public network. The complete directory, profiles, graph, RSS feeds, and JSON exports share the same verified member set. Websites without a verified incoming link are temporarily hidden while their source JSON is retained. Public availability alone does not authorize listing someone else's website.
 
 ## Develop locally
 
@@ -45,7 +45,7 @@ npm run dev
 | `npm run preview:cf` | Build and preview Cloudflare's static asset handling locally |
 | `npm run generate:social` | Generate the six share images with Playwright |
 | `npm run deploy:dry-run` | Build and validate deployment packaging without publishing |
-| `npm run deploy` | Check the site URL, type-check, build, and publish to Cloudflare |
+| `npm run deploy` | Check the site URL, type-check, build, check the public directory against the deployed roster, and publish to Cloudflare |
 
 Share-image generation requires a Playwright Chromium installation (`npx playwright install chromium`), or an installed Chrome browser with `CHROME_CHANNEL=chrome`. Images are checked in, so normal builds do not require a browser. See [share-image conventions](docs/social-sharing.md).
 
@@ -61,7 +61,7 @@ The site uses **Astro static generation, TypeScript, and native CSS**, with Clou
 - `docs/manifesto.<locale>.md`: the source for manifesto pages, the homepage manifesto, and share-card principles.
 - `sites/`: owner-approved directory entries; examples are stored separately in `examples/`.
 - `public/social/`: generated share images. Preview pages with `npm run dev` or build and run `npm run preview`; `dist/` contains deployment output and is ignored by Git.
-- `wrangler.jsonc`: serves `dist/`, removes trailing slashes from page routes, and uses `404.html` for unknown paths.
+- `wrangler.jsonc`: serves `dist/` and removes trailing slashes from page routes. The Worker serves Markdown for the homepages and missing pages when requested through `Accept`. Unknown paths return HTTP 404. Use `npm run preview:cf` to check content negotiation locally.
 
 The production origin is `https://web20next.com`. The [deployment workflow](.github/workflows/deploy.yml) publishes the `web20next` Worker on pushes to `main`, including merged pull requests. It also supports **Actions → Deploy website → Run workflow**, with `main` selected. Only `main` in `web20next/web20next` can deploy; PRs and forks do not publish to production.
 
@@ -95,3 +95,9 @@ Use Conventional Commits and keep changes focused. Run the validation commands i
 Original code is [MIT](LICENSE). Original project content, including the manifesto, articles, interface copy, and share-card artwork, is [CC BY 4.0](LICENSE-CONTENT).
 
 Owner-submitted entries and third-party material are excluded from those project licenses. See the [licensing scope and submission permission](docs/licensing.en.md) before contributing or reusing material. Contributors retain copyright; linked websites retain their own rights.
+
+## Website connections
+
+Optional `linkDiscovery` settings identify each website’s friend-link page and CSS selector. `npm run scan:links` produces a separate snapshot for `/connections`, `/zh/connections` and `/connections.json`. The deployment workflow defines a daily scan at 02:17 UTC and retains scan history in Actions artifacts. See [configuration, scanning and publication](docs/link-discovery.en.md).
+
+Each directory entry also generates a profile at `/websites/<slug>` and `/zh/websites/<slug>`. Profiles use the existing JSON for the name, description, author, tags, selected work and RSS, and show the website’s connections. Optional fields are omitted when absent.

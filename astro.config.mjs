@@ -25,6 +25,10 @@ export default defineConfig({
   },
   site: resolveSiteUrl(process.env.SITE_URL).href,
   vite: {
+    build: {
+      // Keep this module hash-authorized by Astro's CSP when it exceeds Vite's inline limit.
+      assetsInlineLimit: (filePath) => filePath.includes('ConnectionGraph.astro_astro_type_script') ? true : undefined,
+    },
     plugins: [{
       name: 'redirect-trailing-slashes',
       configureServer(server) {

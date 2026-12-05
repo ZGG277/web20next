@@ -12,11 +12,13 @@
     "build": "node scripts/validate-directory.mjs && astro build",
     "preview": "astro preview",
     "preview:cf": "npm run build && wrangler dev",
-    "deploy": "node scripts/check-site-url.mjs && npm run check && npm run build && wrangler deploy",
+    "deploy": "node scripts/check-site-url.mjs && npm run check && npm run build && npm run check:release && wrangler deploy",
     "deploy:dry-run": "npm run build && wrangler deploy --dry-run",
     "validate:directory": "node scripts/validate-directory.mjs",
+    "check:release": "node scripts/check-directory-release.mjs",
     "test": "node --test tests/*.test.mjs",
-    "generate:social": "node scripts/generate-social.mjs"
+    "generate:social": "node scripts/generate-social.mjs",
+    "scan:links": "node scripts/scan-links.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",
@@ -27,9 +29,12 @@
     "@types/node": "24.19.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "cheerio": "1.2.0",
     "fast-xml-parser": "5.11.2",
     "fast-xml-validator": "1.4.2",
+    "ipaddr.js": "2.5.0",
     "playwright": "1.64.1",
+    "robots-parser": "3.0.1",
     "typescript": "6.0.3",
     "wrangler": "4.154.0"
   },

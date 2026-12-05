@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "AI 炼金术",
   "url": "https://ailianjinshu.com",
-  "description": "AI 炼金术的个人网站。"
+  "description": "AI 炼金术的个人网站。",
+  "linkDiscovery": {
+    "pageUrl": "https://ailianjinshu.com",
+    "selector": ".friend-links a[href]"
+  }
 }

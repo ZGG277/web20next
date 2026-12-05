@@ -13,7 +13,7 @@ Web 2.0 Next 是一个以宣言与个人网站名录为核心的共建项目：�
 - 中文定位：Web 2.0 的下一章
 - GitHub 组织与仓库标识：`web20next/web20next`
 - 正式站点地址：`https://web20next.com`
-- 网站核心内容：宣言、个人网站名录、加入名录入口
+- 网站核心内容：宣言、个人网站名录、网站连接关系、加入名录入口
 - 技术架构：Astro 静态生成、TypeScript、原生 CSS；目标部署平台为 Cloudflare Workers Static Assets。
 
 ## 资料目录
@@ -26,9 +26,9 @@ Web 2.0 Next 是一个以宣言与个人网站名录为核心的共建项目：�
 
 ## 参与开放网络
 
-面向人的入口是把 Web 2.0 Next 与自己的网站地址交给 Agent；`/join` 提供可复制的自然语言消息。`/how-it-works`（中文 `/zh/how-it-works`）用流程图和正文说明 Agent 准备资料、发起 PR、检查与审核、合并部署、进入名录的机制。页脚提供 llms.txt 介绍页入口，HTML `rel="describedby"` 为支持该发现方式的 Agent 提供 llms.txt 入口；它不保证所有 Agent 都会自动读取。Agent 读取下述规范后协助提交；GitHub 开源链接保留。
+面向人的入口是把 Web 2.0 Next 与自己的网站地址交给 Agent；`/join` 提供可复制的自然语言消息。`/how-it-works`（中文 `/zh/how-it-works`）用流程图和正文说明 Agent 准备资料、发起 PR、检查与审核、合并、链接验证与公开展示的机制。页脚提供 llms.txt 介绍页入口，HTML `rel="describedby"` 为支持该发现方式的 Agent 提供 llms.txt 入口；它不保证所有 Agent 都会自动读取。Agent 读取下述规范后协助提交；GitHub 开源链接保留。
 
-网站通过 GitHub Pull Request 加入、更新或移除名录。每个网站对应 `sites/<slug>.json`，由站主或获授权者提交；维护者审核合并并成功部署后更新网站。
+网站通过 GitHub Pull Request 加入、更新或移除名录。每个网站对应 `sites/<slug>.json`，由站主或获授权者提交。维护者审核合并后保存 JSON。收到其他已提交网站的一条已验证引用，并成功部署后，即可公开展示。尚不满足条件的 JSON 保留在源码中，配置扫描规则后会继续验证。
 
 - [贡献指南](CONTRIBUTING.zh-Hans.md)：字段、提交、审核、更正和移除规则。
 - [Agent 投稿指南](docs/agent-guide.md)：Agent 的资料核实与 PR 提交约定。
@@ -36,7 +36,7 @@ Web 2.0 Next 是一个以宣言与个人网站名录为核心的共建项目：�
 - 网站 `/llms.txt` 提供 Agent 发现入口，`/directory.json` 导出与页面相同的名录。
 - 正式名录由 `sites/*.json` 提供；示例文件不进入正式名录。
 - 背景介绍：`/xfn`、`/rss`、`/web-2-0`、`/llms`，支持中文对应页面。页脚保留品牌、GitHub、RSS 入口与个人网站徽章，其余链接按了解开放网络、面向 Agent、项目三个小节展示，RSS 订阅页提供介绍入口。
-- 首页展示四位主理人（杨攀、向阳乔木、歸藏、Orange）及小互、姚金刚的网站，并通过“更多网站”进入完整名录：英文 `/websites`，中文 `/zh/websites`。完整名录、RSS 与 `/directory.json` 均包含全部记录。
+- 首页仅展示预设名单中满足网络条件的网站，并通过“更多网站”进入完整名录：英文 `/websites`，中文 `/zh/websites`。完整名录、详情页、关系图、RSS 与 JSON 接口共用已验证成员集合；没有已验证入链的网站暂时隐藏，源码 JSON 保留。
 - GitHub 校验工作流检查 PR 和推送；部署工作流在 `main` 更新且检查通过后发布网站。
 
 ## 内容原则
@@ -61,7 +61,7 @@ npm run dev
 - `npm run preview`：预览构建产物。
 - `npm run preview:cf`：构建后使用 Wrangler 在本地预览 Cloudflare 静态资源服务。
 - `npm run deploy:dry-run`：构建并校验部署打包，不发布网站。
-- `npm run deploy`：验证 `SITE_URL`、检查、构建并发布至 Cloudflare，需要已授权的 Cloudflare 账号。
+- `npm run deploy`：验证 `SITE_URL`、检查、构建、对照已部署的名单校验公开名录，然后发布至 Cloudflare。需要已授权的 Cloudflare 账号。
 
 包含 Wrangler 的命令在沙箱外执行。
 
@@ -71,12 +71,12 @@ npm run dev
 - 样式位于 `src/styles/global.css`；首页宣言默认完整展开，参与说明位于 `/join`。
 - 宣言按语言读取 `docs/manifesto.<locale>.md`，页面与 Markdown 资源保持单一内容来源。
 - `public/` 保存静态资源；`dist/` 是构建产物，不纳入版本控制。使用 `npm run dev` 或构建后的 `npm run preview` 预览页面。
-- Cloudflare 配置位于 `wrangler.jsonc`，部署名称为 `web20next`，静态资源目录为 `dist/`，未知路径返回 `404.html`。
+- Cloudflare 配置位于 `wrangler.jsonc`，部署名称为 `web20next`，静态资源目录为 `dist/`。Worker 根据 `Accept` 请求头为首页和不存在的页面提供 Markdown，未知路径返回 HTTP 404。本地可通过 `npm run preview:cf` 验证内容协商。
 - [部署工作流](.github/workflows/deploy.yml) 在推送到 `main`（包括合并 PR）时自动发布 `web20next` Worker；也可在 **Actions → Deploy website → Run workflow** 中选择 `main` 手动触发。仅 `web20next/web20next` 仓库的 `main` 分支允许部署，PR 和 Fork 不发布到生产环境。
 - 在 GitHub 仓库 **Settings → Secrets and variables → Actions → New repository secret** 中配置 `CLOUDFLARE_API_TOKEN`（有权向目标账号部署 Workers 的 API Token）和 `CLOUDFLARE_ACCOUNT_ID`（目标 Cloudflare 账号 ID）。使用 Cloudflare 的 **Edit Cloudflare Workers** 模板，将权限限定到目标账号及必要的 Zone；操作见 [Cloudflare 认证指南](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)。凭据只存入 GitHub Secrets。
 - 每次部署先按锁文件安装依赖、校验正式地址、运行测试及类型检查，再构建并发布 `dist/`。构建包含名录校验；Cloudflare Action 使用锁文件固定的 Wrangler。凭据仅传入最初的配置检查与部署步骤；缺少 Secret 时立即停止部署。部署任务串行执行；独立校验工作流继续检查 PR 和推送。
 - `wrangler.jsonc` 在部署时将 `web20next.com` 作为自定义域名绑定到 `web20next` Worker，并关闭 `workers.dev` 地址。Cloudflare 账号中须有已激活的 `web20next.com` Zone，部署 Token 须具有对应账号与 Zone 的 Workers Scripts Edit、Workers Routes Edit 和 Zone Read 权限。自动部署统一使用 GitHub Actions；如同一 Worker 已启用 Cloudflare Workers Builds 自动触发，应关闭该触发以避免重复部署。
-- 当前采用纯静态资源部署，无需 Cloudflare SSR adapter。后续如需服务端投稿或动态路由，再引入对应服务。
+- Astro 在构建时生成页面和首页的 Markdown 版本，Cloudflare Worker 提供内容协商，无需 Astro SSR 适配器。
 
 ## 国际化
 
@@ -115,3 +115,9 @@ npm run dev
 ## 许可
 
 代码采用 [MIT](LICENSE)，项目原创宣言、文案、文章和分享卡片采用 [CC BY 4.0](LICENSE-CONTENT)。站主条目与第三方内容不自动适用这两种许可；请参阅[许可范围与投稿授权](docs/licensing.md)。
+
+## 网站之间的连接
+
+可选的 `linkDiscovery` 配置保存友链页面与 CSS 选择器。`npm run scan:links` 生成独立快照，供 `/connections`、`/zh/connections` 和 `/connections.json` 使用。部署工作流定义每天 02:17 UTC（北京时间 10:17）的扫描，并通过 Actions 产物保留历史。详见[配置、扫描与发布约定](docs/link-discovery.md)。
+
+每个名录条目还会生成 `/websites/<slug>` 和 `/zh/websites/<slug>` 两个语言版本的详情页。名称、简介、站主、标签、作品和 RSS 直接读取原有 JSON，并展示该站的连接关系；未填写的可选字段省略。

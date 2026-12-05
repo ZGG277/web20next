@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "Orange.AI",
   "url": "https://orangesai.com",
-  "description": "Orange.AI 的个人网站。"
+  "description": "Orange.AI 的个人网站。",
+  "linkDiscovery": {
+    "pageUrl": "https://orangesai.com",
+    "selector": "#friends .friends a[href]"
+  }
 }

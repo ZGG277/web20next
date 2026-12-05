@@ -2,5 +2,9 @@
   "$schema": "../schemas/site.schema.json",
   "name": "向阳乔木 · AI 实践笔记",
   "url": "https://qiaomu.ai",
-  "description": "向阳乔木的 AI 实践笔记。"
+  "description": "向阳乔木的 AI 实践笔记。",
+  "linkDiscovery": {
+    "pageUrl": "https://www.qiaomu.ai/",
+    "selector": "footer .links a[data-umami-event=\"friend-link\"][href]"
+  }
 }
