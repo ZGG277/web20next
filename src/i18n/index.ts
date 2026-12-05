@@ -22,7 +22,11 @@ export const locales = {
 } as const;
 
 export type Locale = keyof typeof locales;
-export type Page = 'home' | 'join' | 'subscribe' | 'manifesto' | 'design-system' | 'websites' | `websites/${string}` | 'connections' | 'how-it-works' | 'xfn' | 'rss' | 'web-2-0' | 'llms' | 'github-pages' | 'cloudflare-pages' | 'register-domain';
+export const staticPages = [
+  'home', 'manifesto', 'websites', 'connections', 'join', 'how-it-works', 'subscribe',
+  'web-2-0', 'rss', 'xfn', 'llms', 'github-pages', 'cloudflare-pages', 'register-domain', 'design-system',
+] as const;
+export type Page = typeof staticPages[number] | `websites/${string}`;
 export type Messages = Record<keyof typeof zh, string>;
 export const localeCodes = Object.keys(locales) as Locale[];
 

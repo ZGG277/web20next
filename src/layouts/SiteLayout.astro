@@ -13,6 +13,17 @@ const description = Astro.props.description ?? t.siteDescription;
 const canonical = publicUrl(localizedPath(locale, page));
 const socialImage = publicUrl(socialImageUrl(locale, page === 'manifesto' ? 'manifesto' : 'site'));
 const imageAlt = page === 'manifesto' ? t.ogManifestoAlt : t.ogSiteAlt;
+const siteName = 'Web 2.0 Next';
+const homeUrl = publicUrl(localizedPath(defaultLocale));
+const websiteJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${homeUrl}#website`,
+  url: homeUrl,
+  name: siteName,
+  description,
+  inLanguage: localeCodes,
+}).replaceAll('<', '\\u003c');
 ---
 <!doctype html>
 <html lang={locale}>
@@ -24,7 +35,7 @@ const imageAlt = page === 'manifesto' ? t.ogManifestoAlt : t.ogSiteAlt;
     {!noindex && <>
       <link rel="canonical" href={canonical} />
       <meta property="og:type" content={page === 'manifesto' ? 'article' : 'website'} />
-      <meta property="og:site_name" content="Web 2.0 Next" />
+      <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
@@ -47,6 +58,7 @@ const imageAlt = page === 'manifesto' ? t.ogManifestoAlt : t.ogSiteAlt;
     <link rel="alternate" type="application/rss+xml" title={t.rssTitle} href={feedPath(defaultLocale)} />
     {!noindex && localeCodes.map((code) => <link rel="alternate" hreflang={code} href={publicUrl(localizedPath(code, page))} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={publicUrl(localizedPath(defaultLocale, page))} />}
+    {!noindex && page === 'home' && <script type="application/ld+json" set:html={websiteJson} />}
     <title>{title}</title>
   </head>
   <body>
