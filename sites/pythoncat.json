@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "name": "豌豆花下猫",
+  "url": "https://pythoncat.top/",
+  "description": "Python 编程、技术翻译与生活随笔，公众号「Python猫」作者的自留地。",
+  "author": "豌豆花下猫",
+  "tags": ["Python", "技术写作", "技术翻译", "生活随笔"],
+  "rss": "https://pythoncat.top/rss.xml",
+  "works": [
+    {
+      "title": "Python 潮流周刊",
+      "url": "https://weekly.pythoncat.top/"
+    }
+  ]
+}
