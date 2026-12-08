@@ -2,12 +2,27 @@
   "$schema": "../schemas/site.schema.json",
   "name": "Tina和瓜瓜 · 瓜瓜空间",
   "url": "https://guaguaspace.cn/",
-  "description": "普通打工人，工作了 13 年。2026 年接触 Vibe Coding，做小游戏和小工具。",
+  "description": "个人工作台：网页小游戏与小工具；有 llms.txt，欢迎 Agent。",
   "author": "Tina和瓜瓜",
-  "tags": ["AI", "小游戏", "个人网站"],
+  "tags": [
+    "AI",
+    "小游戏",
+    "小工具",
+    "Vibe Coding",
+    "Agent"
+  ],
   "works": [
-    { "title": "公主请开球", "url": "https://games.guaguaspace.cn/princess-billiards/" },
-    { "title": "一方山水", "url": "https://games.guaguaspace.cn/yifang-shanshui/" },
-    { "title": "山水自生", "url": "https://games.guaguaspace.cn/shanshui/" }
+    {
+      "title": "公主请开球",
+      "url": "https://games.guaguaspace.cn/princess-billiards/"
+    },
+    {
+      "title": "一方山水",
+      "url": "https://games.guaguaspace.cn/yifang-shanshui/"
+    },
+    {
+      "title": "山水自生",
+      "url": "https://games.guaguaspace.cn/shanshui/"
+    }
   ]
 }
